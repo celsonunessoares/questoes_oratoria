@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulado Acadêmico - Português e Oratória Jurídica</title>
+    <!-- Tailwind CSS para design responsivo e moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            light: '#1e3a8a',
+                            dark: '#3b82f6',
+                            bgLight: '#f8fafc',
+                            bgDark: '#0f172a',
+                            cardLight: '#ffffff',
+                            cardDark: '#1e293b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Estilos customizados para transições suaves, rolagem e impressão -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .dark ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        /* Efeitos de impressão elegantes */
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .print-only {
+                display: block !important;
+            }
+
+            .page-break {
+                page-break-after: always;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+
+    <!-- Header Principal -->
+    <header class="bg-white dark:bg-slate-800 shadow-md sticky top-0 z-40 transition-colors no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <!-- Ícone Acadêmico SVG -->
+                <svg class="w-8 h-8 text-blue-800 dark:text-blue-400" fill="none" stroke="currentColor"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-5.825-7.017 12.083 12.083 0 01.665-6.48l6.16 3.42zM12 14v7" />
+                </svg>
+                <div>
+                    <h1 class="text-lg font-bold text-slate-900 dark:text-white tracking-tight">Simulado Forense</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Português & Oratória Jurídica</p>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-4">
+                <!-- Modo Escuro Toggle -->
+                <button id="themeToggleBtn" onclick="toggleDarkMode()"
+                    class="p-2 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 transition"
+                    aria-label="Alterar Tema">
+                    <!-- Sol (Modo Claro) -->
+                    <svg id="themeIconSun" class="w-5 h-5 text-amber-500 hidden" fill="currentColor"
+                        viewBox="0 0 20 20">
+                        <path fill-rule="evenodd"
+                            d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 2.243a1 1 0 111.414 1.414L14.657 5.65a1 1 0 11-1.414-1.414l.757-.757zm1.514 5.757a1 1 0 100-2h-1a1 1 0 100 2h1zM14 14.657a1 1 0 011.414-1.414l.757.757a1 1 0 11-1.414 1.414l-.757-.757zM9 16a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm-4-1.343a1 1 0 111.414-1.414l.757.757a1 1 0 11-1.414 1.414l-.757-.757zm-1.514-5.757a1 1 0 100-2h-1a1 1 0 100 2h1zM5.65 4.657a1 1 0 011.414-1.414l.757.757a1 1 0 11-1.414 1.414l-.757-.757z"
+                            clip-rule="evenodd" />
+                    </svg>
+                    <!-- Lua (Modo Escuro) -->
+                    <svg id="themeIconMoon" class="w-5 h-5 text-slate-700" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
+                    </svg>
+                </button>
+
+                <!-- Timer Display no Header (só visível se iniciado) -->
+                <div id="headerTimer"
+                    class="hidden px-3 py-1.5 rounded-md text-sm font-semibold tracking-wider bg-slate-100 dark:bg-slate-700">
+                    --:--:--
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col justify-center">
+
+        <!-- ==================== TELA INICIAL ==================== -->
+        <div id="startScreen" class="space-y-8 max-w-3xl mx-auto w-full transition-all duration-300">
+            <div
+                class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-8 border border-slate-200/60 dark:border-slate-700/60">
+                <div class="text-center space-y-4">
+                    <span
+                        class="px-3 py-1 text-xs font-semibold text-blue-800 dark:text-blue-300 bg-blue-100 dark:bg-blue-900/40 rounded-full uppercase tracking-wider">
+                        Simulado Preparatório Oficial
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white leading-tight">
+                        Português e Oratória Jurídica
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-300 max-w-xl mx-auto text-sm sm:text-base">
+                        Teste seus conhecimentos de forma aprofundada nas Unidades de Redação Prática, Topografia do
+                        Acórdão, Gramática Aplicada à Escrita Processual e Princípios de Visual Law.
+                    </p>
+                </div>
+
+                <!-- Detalhes Ficha Técnica -->
+                <div
+                    class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8 pt-8 border-t border-slate-100 dark:border-slate-700 text-center">
+                    <div class="p-3 bg-slate-50 dark:bg-slate-900/50 rounded-xl">
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Questões</p>
+                        <p class="text-xl font-bold text-slate-800 dark:text-slate-100">60</p>
+                    </div>
+                    <div class="p-3 bg-slate-50 dark:bg-slate-900/50 rounded-xl">
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Nível</p>
+                        <p class="text-xl font-bold text-red-600 dark:text-red-400">Difícil</p>
+                    </div>
+                    <div class="p-3 bg-slate-50 dark:bg-slate-900/50 rounded-xl">
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Duração</p>
+                        <p class="text-xl font-bold text-slate-800 dark:text-slate-100">120 min</p>
+                    </div>
+                    <div class="p-3 bg-slate-50 dark:bg-slate-900/50 rounded-xl">
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Fórmula Nota</p>
+                        <p class="text-xl font-bold text-blue-600 dark:text-blue-400">0 a 10</p>
+                    </div>
+                </div>
+
+                <!-- Lista de Instruções / Conteúdos Avaliados -->
+                <div class="mt-8 space-y-3">
+                    <h3 class="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wide">Tópicos
+                        Avaliados:</h3>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600 dark:text-slate-300">
+                        <li class="flex items-center space-x-2">
+                            <span class="w-1.5 h-1.5 bg-blue-600 rounded-full"></span>
+                            <span>Vícios de Linguagem Forense (Cacofonia, Ambiguidade, Pleonamos)</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="w-1.5 h-1.5 bg-blue-600 rounded-full"></span>
+                            <span>Topografia do Acórdão (Ementa, Relatório, Voto, Dispositivo)</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="w-1.5 h-1.5 bg-blue-600 rounded-full"></span>
+                            <span>Gramática Aplicada (Regências Forenses, Crase, Concordâncias)</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="w-1.5 h-1.5 bg-blue-600 rounded-full"></span>
+                            <span>Visual Law, Linguagem Simples e Redação de Notificações</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Histórico de Tentativas no LocalStorage (Se houver) -->
+                <div id="savedSessionNotice"
+                    class="hidden mt-8 p-4 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/50 rounded-xl">
+                    <div class="flex space-x-3 items-center">
+                        <svg class="w-5 h-5 text-amber-600 dark:text-amber-400" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                        </svg>
+                        <div class="flex-grow">
+                            <p class="text-sm font-semibold text-amber-900 dark:text-amber-200">Sessão em Andamento
+                                Detectada!</p>
+                            <p class="text-xs text-amber-700 dark:text-amber-400">Você possui um progresso salvo. Deseja
+                                restaurar de onde parou ou iniciar uma nova tentativa?</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex space-x-3">
+                        <button onclick="restoreSession()"
+                            class="px-4 py-2 bg-amber-600 text-white rounded-lg text-xs font-semibold hover:bg-amber-700 transition">Restaurar
+                            Sessão</button>
+                        <button onclick="clearSavedProgressAndStart()"
+                            class="px-4 py-2 bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200 rounded-lg text-xs font-semibold hover:bg-slate-300 dark:hover:bg-slate-600 transition">Iniciar
+                            do Zero</button>
+                    </div>
+                </div>
+
+                <!-- Botão Iniciar -->
+                <div id="startActionContainer" class="mt-8 text-center">
+                    <button onclick="startQuiz()"
+                        class="w-full sm:w-auto px-10 py-4 bg-blue-800 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition duration-200 flex items-center justify-center space-x-2 mx-auto">
+                        <span>Iniciar Simulado</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TELA DE RESOLUÇÃO DO SIMULADO ==================== -->
+        <div id="quizContainer" class="hidden space-y-6 transition-all duration-300">
+            <!-- Grid Geral: Esquerda (Questão) | Direita (Navegador Lateral) -->
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
+
+                <!-- Coluna Principal (Questão e Opções) -->
+                <div class="lg:col-span-3 space-y-6">
+                    <!-- Card da Questão -->
+                    <div
+                        class="bg-white dark:bg-slate-800 rounded-2xl shadow-md border border-slate-200/50 dark:border-slate-700/50 overflow-hidden">
+
+                        <!-- Header da Questão (Progresso e Marcador) -->
+                        <div
+                            class="px-6 py-4 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-100 dark:border-slate-700 flex flex-wrap justify-between items-center gap-3">
+                            <div class="flex items-center space-x-3">
+                                <span
+                                    class="px-2.5 py-1 bg-blue-800 dark:bg-blue-600 text-white font-bold text-xs rounded-md">
+                                    Questão <span id="currentQuestionNum">1</span> de 60
+                                </span>
+                                <span id="themeBadge"
+                                    class="text-xs font-medium px-2 py-1 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded">
+                                    Tema: Vício de Linguagem
+                                </span>
+                            </div>
+
+                            <!-- Botão Marcar para Revisão -->
+                            <button id="flagBtn" onclick="toggleFlagCurrentQuestion()"
+                                class="flex items-center space-x-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-amber-500 dark:hover:text-amber-400 transition">
+                                <svg id="flagIcon" class="w-4 h-4 fill-none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                                </svg>
+                                <span id="flagText">Marcar para Revisar</span>
+                            </button>
+                        </div>
+
+                        <!-- Barra de Progresso Lineal -->
+                        <div class="w-full bg-slate-200 dark:bg-slate-700 h-1.5">
+                            <div id="progressBar" class="bg-blue-800 dark:bg-blue-500 h-1.5 transition-all duration-300"
+                                style="width: 1.67%"></div>
+                        </div>
+
+                        <!-- Enunciado -->
+                        <div class="p-6 sm:p-8 space-y-6">
+                            <p id="questionPrompt"
+                                class="text-base sm:text-lg font-semibold text-slate-900 dark:text-white leading-relaxed">
+                                Enunciado da questão...
+                            </p>
+
+                            <!-- Alternativas -->
+                            <div id="optionsContainer" class="space-y-3">
+                                <!-- Gerado dinamicamente -->
+                            </div>
+                        </div>
+
+                        <!-- Footer do Card (Ações de Navegação) -->
+                        <div
+                            class="px-6 py-4 bg-slate-50 dark:bg-slate-800/80 border-t border-slate-100 dark:border-slate-700 flex justify-between items-center">
+                            <button onclick="prevQuestion()" id="prevBtn"
+                                class="px-4 py-2 bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 hover:bg-slate-100 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 text-sm font-semibold rounded-lg transition disabled:opacity-40 disabled:cursor-not-allowed">
+                                Anterior
+                            </button>
+                            <button onclick="nextQuestion()" id="nextBtn"
+                                class="px-5 py-2 bg-blue-800 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-sm font-semibold rounded-lg transition">
+                                Próxima
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna de Navegação Rápida (Direita) -->
+                <div class="space-y-6">
+                    <!-- Painel de Estatísticas de Resolução em Tempo Real e Timer -->
+                    <div
+                        class="bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-md border border-slate-200/50 dark:border-slate-700/50 space-y-4">
+                        <div>
+                            <p
+                                class="text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+                                Tempo Restante</p>
+                            <div id="timerDisplay"
+                                class="text-3xl font-extrabold tracking-widest text-slate-900 dark:text-white mt-1">
+                                02:00:00
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-700">
+                            <div class="flex justify-between text-xs font-semibold">
+                                <span class="text-slate-500 dark:text-slate-400">Respondidas:</span>
+                                <span id="answeredCounter" class="text-slate-900 dark:text-white">0 / 60</span>
+                            </div>
+                            <div class="flex justify-between text-xs font-semibold">
+                                <span class="text-slate-500 dark:text-slate-400">Marcadas para revisão:</span>
+                                <span id="flaggedCounter" class="text-amber-500">0</span>
+                            </div>
+                        </div>
+
+                        <button onclick="triggerConfirmFinalize()"
+                            class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600 text-white font-bold text-sm rounded-xl transition shadow">
+                            Finalizar Simulado
+                        </button>
+                    </div>
+
+                    <!-- Grade Completa de Questões (1 a 60) -->
+                    <div
+                        class="bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-md border border-slate-200/50 dark:border-slate-700/50">
+                        <h3 class="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-3">
+                            Grade de Respostas</h3>
+                        <div class="grid grid-cols-5 gap-2" id="gridNavigator">
+                            <!-- Gerado Dinamicamente -->
+                        </div>
+                        <div
+                            class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-700 grid grid-cols-2 gap-2 text-[10px] text-slate-500">
+                            <div class="flex items-center space-x-1.5">
+                                <span
+                                    class="w-3 h-3 bg-blue-100 dark:bg-blue-900 border border-blue-500 rounded-md"></span>
+                                <span>Atual</span>
+                            </div>
+                            <div class="flex items-center space-x-1.5">
+                                <span class="w-3 h-3 bg-slate-300 dark:bg-slate-600 rounded-md"></span>
+                                <span>Respondida</span>
+                            </div>
+                            <div class="flex items-center space-x-1.5">
+                                <span class="w-3 h-3 bg-amber-400 rounded-md"></span>
+                                <span>Revisão</span>
+                            </div>
+                            <div class="flex items-center space-x-1.5">
+                                <span
+                                    class="w-3 h-3 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-md"></span>
+                                <span>Pendente</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== TELA DE RESULTADOS E ESTATÍSTICAS ==================== -->
+        <div id="resultsScreen" class="hidden space-y-8 max-w-5xl mx-auto w-full transition-all duration-300">
+            <!-- Painel de Destaque da Nota -->
+            <div
+                class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-6 sm:p-8 border border-slate-200/50 dark:border-slate-700/50 overflow-hidden relative">
+                <!-- Faixa Decorativa Traseira -->
+                <div class="absolute top-0 left-0 w-2 h-full bg-blue-800 dark:bg-blue-500"></div>
+
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pl-4">
+                    <div class="space-y-2">
+                        <span id="badgeDesempenho"
+                            class="px-3 py-1 text-xs font-bold rounded-full uppercase tracking-wider">
+                            Desempenho
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Resultado
+                            Consolidado</h2>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">
+                            Simulado finalizado em <span id="finishTimeDisplay" class="font-medium"></span>. Tempo
+                            utilizado: <span id="usedTimeDisplay"
+                                class="font-medium text-slate-800 dark:text-slate-200"></span>.
+                        </p>
+                    </div>
+
+                    <div
+                        class="flex items-center space-x-6 bg-slate-50 dark:bg-slate-900/40 p-4 rounded-xl border border-slate-100 dark:border-slate-700 self-start md:self-auto">
+                        <div class="text-center">
+                            <p
+                                class="text-[10px] text-slate-400 dark:text-slate-500 uppercase font-bold tracking-wider">
+                                Nota Final</p>
+                            <p id="scoreNum" class="text-4xl font-black text-blue-800 dark:text-blue-400">9.2</p>
+                        </div>
+                        <div class="h-10 w-[1px] bg-slate-200 dark:bg-slate-700"></div>
+                        <div class="text-center">
+                            <p
+                                class="text-[10px] text-slate-400 dark:text-slate-500 uppercase font-bold tracking-wider">
+                                Aproveitamento</p>
+                            <p id="accuracyPercent" class="text-2xl font-extrabold text-slate-800 dark:text-slate-100">
+                                92%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Painel Grid de Métricas Básicas -->
+                <div
+                    class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-8 border-t border-slate-100 dark:border-slate-700">
+                    <div class="p-3 bg-slate-50 dark:bg-slate-900/20 rounded-xl text-center">
+                        <p class="text-xs text-slate-500 font-medium">Questões Totais</p>
+                        <p class="text-lg font-bold text-slate-800 dark:text-slate-100">60</p>
+                    </div>
+                    <div class="p-3 bg-emerald-50 dark:bg-emerald-950/20 rounded-xl text-center">
+                        <p class="text-xs text-emerald-600 dark:text-emerald-400 font-medium">Acertos</p>
+                        <p id="correctNum" class="text-lg font-bold text-emerald-600 dark:text-emerald-400">0</p>
+                    </div>
+                    <div class="p-3 bg-rose-50 dark:bg-rose-950/20 rounded-xl text-center">
+                        <p class="text-xs text-rose-600 dark:text-rose-400 font-medium">Erros</p>
+                        <p id="wrongNum" class="text-lg font-bold text-rose-600 dark:text-rose-400">0</p>
+                    </div>
+                    <div class="p-3 bg-amber-50 dark:bg-amber-950/20 rounded-xl text-center">
+                        <p class="text-xs text-amber-600 dark:text-amber-400 font-medium">Nível Geral</p>
+                        <p class="text-lg font-bold text-amber-600 dark:text-amber-400">Difícil</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gráficos e Analítica Avançada -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Gráfico de Pizza SVG (Acertos vs Erros) -->
+                <div
+                    class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-md border border-slate-200/50 dark:border-slate-700/50 flex flex-col items-center justify-center">
+                    <h3 class="text-sm font-bold text-slate-800 dark:text-white mb-4 self-start">Gráfico de
+                        Aproveitamento Geral</h3>
+                    <div class="relative w-44 h-44">
+                        <!-- SVG Circular Donut Chart -->
+                        <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                            <!-- Fundo -->
+                            <path class="text-rose-200 dark:text-rose-950" stroke="currentColor" stroke-width="4"
+                                fill="none"
+                                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <!-- Círculo de Acerto Dinâmico -->
+                            <path id="donutAccuracySegment" class="text-emerald-500" stroke="currentColor"
+                                stroke-dasharray="0, 100" stroke-width="4" stroke-linecap="round" fill="none"
+                                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        </svg>
+                        <!-- Texto Central -->
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <span id="donutCenterText"
+                                class="text-2xl font-black text-slate-800 dark:text-white">0%</span>
+                            <span class="text-[9px] text-slate-400 uppercase font-semibold">Acertos</span>
+                        </div>
+                    </div>
+                    <div class="flex space-x-6 mt-4 text-xs">
+                        <div class="flex items-center space-x-1.5">
+                            <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full"></span>
+                            <span class="text-slate-500 dark:text-slate-400">Acertos</span>
+                        </div>
+                        <div class="flex items-center space-x-1.5">
+                            <span class="w-2.5 h-2.5 bg-rose-500 rounded-full"></span>
+                            <span class="text-slate-500 dark:text-slate-400">Erros</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Aproveitamento por Tema / Assunto -->
+                <div
+                    class="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-md border border-slate-200/50 dark:border-slate-700/50 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-800 dark:text-white mb-4">Aproveitamento por Tema</h3>
+                        <div class="space-y-4" id="topicsAnalyticContainer">
+                            <!-- Gerado dinamicamente com as barras correspondentes aos 4 temas das aulas -->
+                        </div>
+                    </div>
+
+                    <!-- Destaque Forte / Fraco e Recomendações -->
+                    <div
+                        class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-700 grid grid-cols-2 gap-4 text-xs">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-500">Tema Mais
+                                Forte</span>
+                            <p id="strongestThemeText" class="font-bold text-slate-800 dark:text-white mt-0.5">
+                                Calculando...</p>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-rose-500">Tema Mais
+                                Fraco</span>
+                            <p id="weakestThemeText" class="font-bold text-slate-800 dark:text-white mt-0.5">
+                                Calculando...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card de Recomendações de Estudo Dinâmico -->
+            <div class="bg-blue-50 dark:bg-blue-950/20 rounded-2xl p-6 border border-blue-100 dark:border-blue-900/50">
+                <div class="flex space-x-3 items-start">
+                    <svg class="w-6 h-6 text-blue-800 dark:text-blue-400 mt-0.5" fill="none" stroke="currentColor"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                    </svg>
+                    <div>
+                        <h4 class="text-sm font-bold text-blue-900 dark:text-blue-200 uppercase tracking-wider">
+                            Diretrizes de Estudo e Mentoria</h4>
+                        <p id="recommendationParagraph"
+                            class="text-xs text-blue-700 dark:text-blue-300 mt-2 leading-relaxed">
+                            Aguardando análise de erros para gerar recomendações personalizadas...
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botões Extras de Ações de Resultados -->
+            <div class="flex flex-wrap gap-3 justify-center sm:justify-start no-print">
+                <button onclick="window.print()"
+                    class="px-5 py-2.5 bg-slate-800 dark:bg-slate-700 text-white rounded-xl text-sm font-bold hover:bg-slate-700 dark:hover:bg-slate-600 transition shadow flex items-center space-x-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                    </svg>
+                    <span>Imprimir Relatório</span>
+                </button>
+                <button onclick="shareResult()"
+                    class="px-5 py-2.5 bg-blue-600 dark:bg-blue-500 text-white rounded-xl text-sm font-bold hover:bg-blue-500 dark:hover:bg-blue-400 transition shadow flex items-center space-x-1.5">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M8.684 10.742l4.816-2.408m0 4.331l-4.816 2.408m-1.748-4.305a2.5 2.5 0 114.95-.5 2.5 2.5 0 01-4.95.5zm10.025-4.3l-4.95 2.475a2.5 2.5 0 11-4.95-2.475 2.5 2.5 0 014.95 2.475zm-1.025 10.15l-4.95-2.475a2.5 2.5 0 114.95 2.475 2.5 2.5 0 01-4.95-2.475z" />
+                    </svg>
+                    <span>Compartilhar Resultado</span>
+                </button>
+                <button onclick="restartQuizEntirely()"
+                    class="px-5 py-2.5 bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-100 rounded-xl text-sm font-bold transition">
+                    Refazer Simulado
+                </button>
+                <button onclick="restartProgressEntirely()"
+                    class="px-5 py-2.5 bg-red-100 dark:bg-red-950/40 text-red-700 dark:text-red-400 rounded-xl text-sm font-bold hover:bg-red-200 dark:hover:bg-red-900/40 transition">
+                    Limpar Todo o Histórico
+                </button>
+            </div>
+
+            <!-- Seção de Revisão Completa (60 Questões) -->
+            <div class="space-y-6 pt-4 border-t border-slate-100 dark:border-slate-700">
+                <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">Caderno de Revisão Detalhada</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Analise todas as 60 questões abaixo. Itens
+                    corretos estão em verde e incorretos em vermelho. O ícone indica se sua escolha foi certa.</p>
+
+                <div id="revisionContainer" class="space-y-6">
+                    <!-- Gerado Dinamicamente -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Geral -->
+    <footer
+        class="bg-white dark:bg-slate-800 border-t border-slate-200/60 dark:border-slate-700 py-6 mt-12 no-print transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-400 dark:text-slate-500">
+            <p>&copy; 2026 Grupo Ser Educacional - Disciplina de Português e Oratória Jurídica.</p>
+            <p class="mt-1">Desenvolvido com técnicas de Visual Law e Legal Design para fins de avaliação e simulação
+                forense de excelência.</p>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL DE CONFIRMAÇÃO DE FINALIZAÇÃO ==================== -->
+    <div id="confirmFinalizeModal"
+        class="hidden fixed inset-0 bg-slate-900/70 z-50 flex items-center justify-center p-4">
+        <div
+            class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-6">
+            <div class="text-center space-y-2">
+                <svg class="w-12 h-12 text-amber-500 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Deseja finalizar o simulado?</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Certifique-se de que respondeu ao máximo de
+                    questões. Você não poderá alterar suas escolhas após finalizar.</p>
+            </div>
+
+            <!-- Status do progresso no Modal -->
+            <div class="bg-slate-50 dark:bg-slate-900/50 p-4 rounded-xl text-xs space-y-2">
+                <div class="flex justify-between">
+                    <span class="text-slate-500">Total Respondido:</span>
+                    <span id="modalAnswered" class="font-semibold text-slate-950 dark:text-white">--</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-500">Tempo Restante:</span>
+                    <span id="modalTime" class="font-semibold text-slate-950 dark:text-white">--</span>
+                </div>
+            </div>
+
+            <div class="flex gap-3">
+                <button onclick="closeConfirmModal()"
+                    class="w-1/2 py-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 font-bold text-xs rounded-xl transition">
+                    Voltar a Responder
+                </button>
+                <button onclick="submitQuizFinal()"
+                    class="w-1/2 py-2.5 bg-emerald-600 hover:bg-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600 text-white font-bold text-xs rounded-xl transition">
+                    Confirmar e Enviar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script Geral com Banco Interno de 60 Questões e Mecânica de Execução -->
+    <script>
+        // Definição dos temas
+        const THEMES = {
+            VICIOS: "Vícios de Linguagem",
+            TOPOGRAFIA: "Topografia do Acórdão e Coesão",
+            GRAMATICA: "Gramática Forense e Regência",
+            VISUAL_LAW: "Visual Law e Redação Simples"
+        };
+
+        // Banco de Questões (EXATAMENTE 60 QUESTÕES BASEADAS NAS AULAS)
+        const QUESTIONS_DATABASE = [
+            // --- TEMA 1: VÍCIOS DE LINGUAGEM (15 Questões) ---
+            {
+                prompt: "Durante a sustentação oral de um recurso ordinário em mandado de segurança, o patrono do recorrente proferiu a seguinte frase: 'A impetrante viu a fé cada vez mais forte após o pronunciamento ministerial'. Do ponto de vista da oratória forense, essa construção textual apresenta qual vício?",
+                options: {
+                    A: "Ambiguidade estrutural do pronome adjetivo possessivo.",
+                    B: "Cacofonia que remete, foneticamente, a um termo de baixo calão (fezes/excremento).",
+                    C: "Pleonasmo vicioso decorrente de tautologia linguística na expressão 'fé mais forte'.",
+                    D: "Solecismo decorrente da flexão incorreta de regência do verbo de percepção visual."
+                },
+                correct: "B",
+                theme: THEMES.VICIOS,
+                explanation: "A junção fonética da palavra 'fé' com a palavra 'cada' gera o som 'fecada' (associado a 'fecal/fezes'). Conforme visto na Aula 6, esse efeito cacofônico desabona a elegância e seriedade da oratória forense."
+            },
+            {
+                prompt: "O juiz sentenciou o réu em sua própria residência. Sob a luz dos vícios de linguagem comumente combatidos na prática forense, a frase em questão caracteriza:",
+                options: {
+                    A: "Cacofonia, pela união do verbo 'sentenciou' com o pronome oblíquo.",
+                    B: "Ambiguidade, por não deixar claro se o ato de prolação ou o réu se localizava na residência descrita.",
+                    C: "Pleonasmo, pela desnecessidade da indicação possessiva de 'própria'.",
+                    D: "Prolixidade forense motivada por gordura textual e erro de concordância."
+                },
+                correct: "B",
+                theme: THEMES.VICIOS,
+                explanation: "Trata-se de um caso clássico de ambiguidade (ou anfibologia). Não é possível discernir se a residência pertence ao magistrado prolatador ou ao réu sentenciado. (Aula 6)."
+            },
+            {
+                prompt: "Em uma peça de cobrança judicial de obrigações de fazer decorrentes de descumprimento de tutela liminar, o advogado redige: 'A multa deve ser imposta por cada dia útil de atraso injustificado'. Qual alteração é recomendada para purgar o vício de linguagem?",
+                options: {
+                    A: "Substituir por 'A multa deve incidir sobre cada dia útil de atraso...'.",
+                    B: "Manter o termo original, uma vez que o termo 'por cada' é consagrado no CPC.",
+                    C: "Escrever 'A multa deve implicar no atraso de cada dia'.",
+                    D: "Reescrever para 'Dita multa é elo de ligação por cada atraso de dia'."
+                },
+                correct: "A",
+                theme: THEMES.VICIOS,
+                explanation: "A locução 'por cada' gera cacofonia ('porcada'), que soa de maneira imprópria ou ridícula. A correção forense correta é 'incidir sobre cada dia' ou 'por todo dia'. (Aula 6)."
+            },
+            {
+                prompt: "Considere a frase: 'O autor afirmou que vi dela um comportamento violento que ensejou a dissolução'. A expressão 'vi dela' constitui vício de linguagem decorrente de cacofonia porque:",
+                options: {
+                    A: "Provoca sonoridade que remete à ditadura militar argentina ou soa truncada.",
+                    B: "Cria redundância excessiva por reiteração de pronome demonstrativo oculto.",
+                    C: "Fere as normas de concordância verbal da terceira pessoa do singular.",
+                    D: "Trata-se de um termo arcaico, sinônimo de outrossim."
+                },
+                correct: "A",
+                theme: THEMES.VICIOS,
+                explanation: "Como explicitado nas Aulas 6 e 7, a junção 'vi dela' soa como 'Videla' (referenciando o ditador argentino Jorge Rafael Videla), truncando a sonoridade e criando ruído fonético."
+            },
+            {
+                prompt: "A expressão 'liminar antecipada' é amplamente utilizada por operadores do direito no preâmbulo de medidas de urgência. Sob o crivo da técnica de redação jurídica pura, esse termo contém:",
+                options: {
+                    A: "Um pleonasmo vicioso, pois toda liminar é proferida in limine (no início), antes da cognição exauriente.",
+                    B: "Um solecismo de regência verbal em relação ao objeto direto do provimento.",
+                    C: "Uma impropriedade vocabular resolvida pelo uso de 'tutela de sentença final'.",
+                    D: "Uma ambiguidade sistêmica que prejudica a identificação de nexo de causalidade."
+                },
+                correct: "A",
+                theme: THEMES.VICIOS,
+                explanation: "Toda medida liminar, por sua natureza jurídica de ser proferida no 'limiar' do processo, já é por si antecipada em relação ao provimento definitivo. Trata-se, portanto, de pleonasmo vicioso (Aula 6)."
+            },
+            {
+                prompt: "No estabelecimento do nexo de causalidade de uma petição de responsabilidade civil, o advogado escreve: 'O elo de ligação entre a imperícia médica e o óbito resta indubitável'. A expressão 'elo de ligação' constitui vício de linguagem porque:",
+                options: {
+                    A: "A palavra 'elo', por definição conceitual, serve justamente para ligar, configurando redundância.",
+                    B: "Trata-se de cacofonia decorrente de duplo sentido.",
+                    C: "A expressão viola o princípio constitucional da celeridade do processo civil.",
+                    D: "É um arcaísmo incompatível com as diretrizes do Superior Tribunal de Justiça."
+                },
+                correct: "A",
+                theme: THEMES.VICIOS,
+                explanation: "O termo 'elo de ligação' é um pleonasmo vicioso. Um elo, por definição, liga duas coisas. Recomenda-se o uso de 'há um nexo entre' ou 'o elo entre as partes' (Aula 6)."
+            },
+            {
+                prompt: "O art. 203, § 1º, do CPC conceitua a sentença. Com base nesse dispositivo legal, a expressão 'sentença final' recorrente em recursos constitui:",
+                options: {
+                    A: "Um pleonasmo vicioso, já que a sentença, por definição, extingue a fase cognitiva ou a execução.",
+                    B: "Um termo técnico correto e obrigatório para diferenciar de decisões interlocutórias de mérito.",
+                    C: "Uma ambiguidade anfibológica sobre o órgão prolator.",
+                    D: "Uma expressão que atende ao princípio da publicidade judicial."
+                },
+                correct: "A",
+                theme: THEMES.VICIOS,
+                explanation: "Sendo a sentença o ato do juiz que encerra uma phase processual (conhecimento ou execução), classificá-la como 'final' é redundante e vicioso. (Aula 6)."
+            },
+            {
+                prompt: "Em qual das seguintes alternativas encontra-se um pleonasmo vicioso amplamente combatido na escrita de petições forenses?",
+                options: {
+                    A: "O réu apresentou contestação intempestiva.",
+                    B: "A liminar deve ser deferida inaudita altera parte.",
+                    C: "O autor requereu o adiamento da audiência para depois.",
+                    D: "O juiz singular procedeu à oitiva de testemunhas."
+                },
+                correct: "C",
+                theme: THEMES.VICIOS,
+                explanation: "Todo adiamento é necessariamente projetado para um momento posterior. Portanto, 'adiamento para depois' é redundância desnecessária (vício de linguagem). (Aula 6)."
+            },
+            {
+                prompt: "Assinale o exemplo que melhor exemplifica a chamada 'gordura textual' ou 'prolixidade' na prática forense, segundo as orientações da Aula 6:",
+                options: {
+                    A: "'Vem perante Vossa Excelência propor...'",
+                    B: "'Vimos, por meio desta, mui respeitosamente, à presença de Vossa Excelência requerer...'",
+                    C: "'O autor requer o envio do contrato firmado.'",
+                    D: "'Há um nexo causal entre o ato ilícito e os danos morais sofridos.'"
+                },
+                correct: "B",
+                theme: THEMES.VICIOS,
+                explanation: "Expressões pomposas e repletas de floreios vazios como 'mui respeitosamente, por meio desta, à presença...' constituem gordura textual desnecessária, já que o respeito é intrínseco ao protocolo da petição (Aula 6)."
+            },
+            {
+                prompt: "Uma petição de 40 páginas sobre o Direito Romano e a teoria contratual geral, direcionada a obter uma simples busca e apreensão de veículo alienado fiduciariamente, viola:",
+                options: {
+                    A: "O princípio da publicidade dos atos jurisdicionais.",
+                    B: "O dever de combater a prolixidade textual, que obstaculiza a celeridade e razoável duração do processo.",
+                    C: "O direito de petição e ampla defesa decorrente do devido processo legal.",
+                    D: "A topografia estrutural do relatório em acórdão colegiado."
+                },
+                correct: "B",
+                theme: THEMES.VICIOS,
+                explanation: "Petições excessivamente prolixas trazem 'colesterol' ao Judiciário. O Desembargador não necessita de digressões doutrinárias sobre Direito Romano para analisar uma medida simples e urgente de busca e apreensão. (Aula 6)."
+            },
+            {
+                prompt: "Qual das opções abaixo elimina a ambiguidade da frase: 'O promotor viu o advogado com seu processo'?",
+                options: {
+                    A: "O promotor viu o advogado com o processo do advogado.",
+                    B: "O promotor viu o advogado com o processo deste último.",
+                    C: "O promotor viu o advogado que carregava o processo do promotor.",
+                    D: "Todas as anteriores estão corretas, pois individualizam a posse do processo de forma explícita."
+                },
+                correct: "D",
+                theme: THEMES.VICIOS,
+                explanation: "A frase original possui ambiguidade no uso do pronome possessivo 'seu'. Todas as alternativas corrigem e elucidam a quem pertence de fato o processo. (Aula 6, Questão Prática)."
+            },
+            {
+                prompt: "Na frase 'A conclusão final do laudo pericial apontou nexo ausente', o vício de linguagem existente e sua devida fundamentação consistem em:",
+                options: {
+                    A: "Pleonasmo vicioso, pois a conclusão por sua natureza encerra uma cadeia lógica, sendo redundante adjetivá-la como 'final'.",
+                    B: "Cacofonia, devido ao encontro das sílabas finais do vocábulo 'conclusão' com o início de 'final'.",
+                    C: "Ambiguidade, porque não define se o laudo é oficial ou extrajudicial.",
+                    D: "Solecismo, em razão do erro crasso de regência nominal do adjetivo pericial."
+                },
+                correct: "A",
+                theme: THEMES.VICIOS,
+                explanation: "'Conclusão final' é redundância viciosa. Conforme visto na Aula 6 (questão 6), a palavra conclusão carrega intrinsecamente a ideia de fechamento e término."
+            },
+            {
+                prompt: "A prolixidade de citações ementárias repetitivas em peças forenses:",
+                options: {
+                    A: "Garante o provimento do recurso pelo tribunal competente.",
+                    B: "Constitui gordura textual desnecessária se a jurisprudência da Corte (como o STJ) já for pacífica sobre o tema.",
+                    C: "Demonstra erudição exigida pelos regimentos internos dos Tribunais de Justiça.",
+                    D: "Evita o fenômeno do 'Juridiquês' arcaico na petição."
+                },
+                correct: "B",
+                theme: THEMES.VICIOS,
+                explanation: "Citar dez ementas idênticas que ocupam cinco páginas inteiras sobre tema pacífico é um erro clássico de prolixidade textual. Uma ou duas ementas fundamentais são mais que suficientes (Aula 6)."
+            },
+            {
+                prompt: "Identifique qual das alternativas abaixo apresenta uma correção elegante e direta contra a ambiguidade na frase: 'O advogado disse ao cliente que sua causa estava ganha'.",
+                options: {
+                    A: "O advogado disse ao constituinte que a causa do mesmo estava ganha.",
+                    B: "O advogado informou ao constituinte que a causa deste último estava ganha.",
+                    C: "O advogado disse ao seu cliente que a sua própria causa estava ganha.",
+                    D: "O advogado disse que a causa estava ganha por parte do cliente dele."
+                },
+                correct: "B",
+                theme: THEMES.VICIOS,
+                explanation: "O uso do pronome 'deste último' refere-se ao cliente, desfazendo com precisão técnica a ambiguidade presente no pronome 'sua' (Aula 6)."
+            },
+            {
+                prompt: "O uso simultâneo de termos como 'outrossim', 'hodiernamente' e 'inobstante' na mesma sentença processual:",
+                options: {
+                    A: "Garante o atendimento às normas de regência verbal jurídica.",
+                    B: "Prejudica a fluidez da leitura, transformando o texto em algo de difícil e enfadonha interpretação.",
+                    C: "É obrigatório em ações civis públicas perante o Supremo Tribunal Federal.",
+                    D: "Configura técnica moderna alinhada aos preceitos de Visual Law e Legal Writing."
+                },
+                correct: "B",
+                theme: THEMES.VICIOS,
+                explanation: "O acúmulo dessas expressões robustas cria o 'juridiquês arcaico', tornando as frases pesadas e o texto quase ilegível para o julgador. (Aula 6)."
+            },
+
+            // --- TEMA 2: TOPOGRAFIA DO ACÓRDÃO E COESÃO (15 Questões) ---
+            {
+                prompt: "O acórdão constitui a decisão proferida por órgãos colegiados dos Tribunais. Qual é a principal diferença topográfica e estrutural entre o acórdão e a sentença judicial?",
+                options: {
+                    A: "O acórdão é fruto da deliberação coletiva de desembargadores ou ministros, enquanto a sentença é prolatada por juiz singular.",
+                    B: "Apenas o acórdão possui relatório obrigatório por determinação expressa do Código de Processo Civil.",
+                    C: "A sentença não faz coisa julgada material, ao contrário do dispositivo do acórdão.",
+                    D: "O acórdão tem natureza puramente informativa, dependendo de posterior homologação singular."
+                },
+                correct: "A",
+                theme: THEMES.TOPOGRAFIA,
+                explanation: "Enquanto a sentença é um ato monocrático de um magistrado de primeira instância, o acórdão decorre de deliberação colegiada (Tribunais). (Aula 7, slide 4)."
+            },
+            {
+                prompt: "A ementa é parte indispensável da topografia de um acórdão. Assinale a alternativa correta sobre sua real função jurídica e sistêmica:",
+                options: {
+                    A: "A ementa possui natureza puramente acadêmica, sendo desprovida de relevância prática ou de efeitos de busca.",
+                    B: "A ementa substitui o inteiro teor do julgamento, dispensando a leitura do voto para efeito de formação de precedentes.",
+                    C: "A ementa consiste em um resumo técnico que condensa a tese jurídica, facilitando pesquisas jurisprudenciais e indicando o entendimento do colegiado.",
+                    D: "A ementa é um relatório circunstanciado elaborado pelas partes que participaram do processo."
+                },
+                correct: "C",
+                theme: THEMES.TOPOGRAFIA,
+                explanation: "A ementa é a síntese técnica da decisão coletiva, possuindo como metas simplificar a indexação jurisprudencial e resumir as diretrizes centrais do acórdão (Aula 7, slide 6)."
+            },
+            {
+                prompt: "Imagine que você esteja buscando compreender quem são as partes do processo, qual a matéria de fato que originou o conflito e o histórico das decisões de 1º grau. Em qual parte do acórdão você encontrará essas informações?",
+                options: {
+                    A: "No Voto condutor do relator.",
+                    B: "No Relatório.",
+                    C: "No Dispositivo final.",
+                    D: "Na Ementa de indexação."
+                },
+                correct: "B",
+                theme: THEMES.TOPOGRAFIA,
+                explanation: "O Relatório é a seção do acórdão onde o relator descreve os fatos, o trajeto do processo, pretensões das partes e decisões proferidas antes da subida do recurso. (Aula 7, slide 10)."
+            },
+            {
+                prompt: "Por que se afirma, conceitualmente, que o Voto é a parte mais relevante da topografia de um acórdão?",
+                options: {
+                    A: "Locke e Kelsen concordavam com a supremacia do voto. Porque nele o magistrado realiza a fundamentação jurídica, analisa provas, interpreta o ordenamento e justifica a sua convicção.",
+                    B: "Porque o voto é a única parte que possui eficácia executiva para cobrança de astreintes.",
+                    C: "Porque o voto dispensa a verificação de pressupostos processuais intrínsecos de admissibilidade.",
+                    D: "Porque o voto é redigido por um comitê de peritos externos indicados pelo CNJ."
+                },
+                correct: "A",
+                theme: THEMES.TOPOGRAFIA,
+                explanation: "O voto traz as razões de decidir (fundamentação), onde o relator discorre de forma exaustiva e motivada sobre as regras legais, doutrinas e provas do processo. (Aula 7, slide 13)."
+            },
+            {
+                prompt: "O Dispositivo de um acórdão corresponde à conclusão decisória do julgamento. Qual o impacto jurídico e processual direto do dispositivo?",
+                options: {
+                    A: "Sua função é apenas orientar estudos doutrinários futuros.",
+                    B: "Ele declara efetivamente a decisão do Tribunal (se dá ou nega provimento), operando efeitos práticos concretos.",
+                    C: "Ele resume a matéria de fato e substitui o relatório em sede de juizados especiais.",
+                    D: "Tem como única utilidade a indexação de temas para o Supremo Tribunal Federal."
+                },
+                correct: "B",
+                theme: THEMES.TOPOGRAFIA,
+                explanation: "No dispositivo, o colegiado acolhe ou rejeita a pretensão recursal (CPC Art. 489, III). É o núcleo de poder vinculante e executivo do julgado (Aula 7, slide 16)."
+            },
+            {
+                prompt: "Na frase 'As recorrentes alegam violação de direitos fundamentais. Estas buscaram o Judiciário para obter igualdade', o uso do pronome demonstrativo 'Estas' para se referir a 'As recorrentes' é um exemplo de:",
+                options: {
+                    A: "Coesão Referencial Anafórica.",
+                    B: "Coesão Referencial Catafórica.",
+                    C: "Coesão Sequencial por Oposição.",
+                    D: "Cacofonia textual decorrente do pronome."
+                },
+                correct: "A",
+                theme: THEMES.TOPOGRAFIA,
+                explanation: "A anáfora ocorre quando um termo retoma uma palavra ou expressão mencionada anteriormente no texto (no caso, 'Estas' retoma 'As recorrentes'). (Aula 7, item 2.2.1)."
+            },
+            {
+                prompt: "Qual dos seguintes recursos é um exemplo típico de coesão referencial catafórica na escrita forense?",
+                options: {
+                    A: "'A tese defendida pelo autor é esta: a inconstitucionalidade do tributo...'",
+                    B: "'O réu foi citado, mas ele se recusou a assinar o mandado.'",
+                    C: "'Embora intimado, o perito não compareceu.'",
+                    D: "'O Tribunal negou provimento ao recurso conforme já mencionado antes.'"
+                },
+                correct: "A",
+                theme: THEMES.TOPOGRAFIA,
+                explanation: "A catáfora ocorre quando o termo coesivo (no caso, o pronome 'esta') antecipa algo que só será explicitado posteriormente no texto ('a inconstitucionalidade do tributo...'). (Aula 7, item 2.2.1)."
+            },
+            {
+                prompt: "A coesão sequencial é estabelecida por conectivos lógicos e operadores argumentativos. Qual dos seguintes conectivos indica uma relação de adversidade ou concessão adequada para refutar argumentos contrários?",
+                options: {
+                    A: "'Ademais, resta provado...'",
+                    B: "'Todavia, as provas colacionadas contrariam o réu...'",
+                    C: "'Portanto, o provimento se impõe...'",
+                    D: "'Assim sendo, aguarda-se a tutela...'"
+                },
+                correct: "B",
+                theme: THEMES.TOPOGRAFIA,
+                explanation: "O conectivo 'Todavia' funciona como operador de adversidade, indicando contraste ou contra-argumentação em relação ao ponto anterior. (Aula 7, item 2.2.2)."
+            },
+            {
+                prompt: "A pontuação expressiva e o emprego exato da vírgula alteram o sentido de uma norma jurídica. Assinale a frase que demonstra alteração de sentido decorrente da vírgula:",
+                options: {
+                    A: "Não, perdoar o réu! (Oposição) vs Não perdoar o réu! (Afirmação do castigo)",
+                    B: "O autor, tempestivamente, recorreu.",
+                    C: "De acordo com o CPC, a apelação possui efeito suspensivo.",
+                    D: "Todas as alternativas acima são neutras no plano semântico."
+                },
+                correct: "A",
+                theme: THEMES.TOPOGRAFIA,
+                explanation: "A colocação ou ausência da vírgula altera radicalmente a ordem executiva ('Não, perdoar o réu!' versus 'Não perdoar o réu!'), impactando a interpretação normativa. (Aula 7, item 2.2.3)."
+            },
+            {
+                prompt: "A coerência e progressão temática exigem não-contradição e verossimilhança na narrativa dos fatos. O que ocorre se um autor afirma na inicial que nunca esteve no local do acidente e, nas folhas seguintes, descreve detalhadamente o clima que presenciou naquele cruzamento no momento da colisão?",
+                options: {
+                    A: "Ocorre quebra de verossimilhança e incoerência lógica interna, o que compromete gravemente a credibilidade da peça.",
+                    B: "Gera um vício de pleonasmo simples que pode ser purgado com errata.",
+                    C: "A petição torna-se nula por ocorrência de cacofonia referencial.",
+                    D: "Consiste em mero recurso retórico de legal writing autorizado pelo juiz."
+                },
+                correct: "A",
+                theme: THEMES.TOPOGRAFIA,
+                explanation: "A contradição lógica destrói o princípio da verossimilhança narrativa. A argumentação precisa ser isenta de contradições internas para convencer o magistrado (Aula 7, item 2.3.1)."
+            },
+            {
+                prompt: "Como deve ser estruturado o chamado 'parágrafo padrão jurídico', segundo os ensinamentos da Unidade II?",
+                options: {
+                    A: "Deve ter entre 20 e 30 linhas com o máximo de arcaísmos possíveis.",
+                    B: "Deve iniciar com um tópico frasal (ideia central sucinta) seguido do seu desenvolvimento argumentativo estruturado.",
+                    C: "Deve dispensar conectivos para evitar repetições catafóricas.",
+                    D: "Deve conter exclusivamente ementas jurisprudenciais transcritas na íntegra."
+                },
+                correct: "B",
+                theme: THEMES.TOPOGRAFIA,
+                explanation: "O parágrafo padrão é focado em clareza: apresenta-se a ideia-núcleo (tópico frasal) e, em seguida, as justificativas e explicações complementares (Aula 7, item 2.3.2)."
+            },
+            {
+                prompt: "Em um julgamento colegiado no Tribunal de Justiça, caso haja divergência interpretativa manifestada por escrito, onde as teses vencedoras e as conclusões decisórias finais do colegiado ficam consolidadas para consulta pública?",
+                options: {
+                    A: "Exclusivamente no relatório histórico, que não se altera com o resultado.",
+                    B: "No dispositivo do acórdão e resumidas na ementa que orienta os precedentes.",
+                    C: "Apenas nos rascunhos internos dos assessores de gabinete.",
+                    D: "No corpo exclusivo da petição inicial reformulada pelo autor."
+                },
+                correct: "B",
+                theme: THEMES.TOPOGRAFIA,
+                explanation: "As decisões tomadas pelo órgão colegiado tornam-se oficiais na lavratura do acórdão, cujo resumo técnico é a Ementa e cuja conclusão formal é o Dispositivo. (Aula 7)."
+            },
+            {
+                prompt: "Na redação de acórdãos, a tese e a antítese representam, respectivamente:",
+                options: {
+                    A: "O posicionamento unânime do STF e a Súmula Vinculante.",
+                    B: "O argumento central do voto condutor e os contra-argumentos oferecidos pelas partes ou pelo voto divergente.",
+                    C: "A ementa em sentido estrito e o relatório geral de admissibilidade recursal.",
+                    D: "O dispositivo final do recurso e a notificação extrajudicial realizada."
+                },
+                correct: "B",
+                theme: THEMES.TOPOGRAFIA,
+                explanation: "A tese é a proposição defendida pelo julgador em seu voto, ao passo que a antítese corresponde às posições em confronto, as quais exigem refutação coerente. (Aula 7)."
+            },
+            {
+                prompt: "A ementa de um acórdão pode sobrepujar o dispositivo em caso de contradição de sentido entre ambos?",
+                options: {
+                    A: "Sim, pois a ementa é o resumo supremo e oficial do julgamento colegiado.",
+                    B: "Não. O dispositivo é a parte do acórdão que efetivamente decide a lide e produz a coisa julgada. Em caso de conflito, prevalece o dispositivo.",
+                    C: "Prevalece a ementa se o acórdão for proferido por Tribunal Superior (STJ ou STF).",
+                    D: "Ambos perdem valor prático e o processo é automaticamente anulado por vício insanável."
+                },
+                correct: "B",
+                theme: THEMES.TOPOGRAFIA,
+                explanation: "O dispositivo resolve de fato a lide (limites da lide). A ementa tem função meramente informativa e de síntese, sendo hierarquicamente subordinada ao dispositivo em termos de efeitos materiais. (Aula 7, Questão 2)."
+            },
+            {
+                prompt: "Em qual contexto topográfico do acórdão o relator realiza a subsunção do fato à norma constitucional ou infraconstitucional?",
+                options: {
+                    A: "No Relatório, ao expor cronologicamente as manifestações.",
+                    B: "No Voto, fundamentando a aplicação do direito ao caso concreto analisado.",
+                    C: "No preâmbulo da ementa meramente descritiva.",
+                    D: "No cabeçalho de qualificação das partes processuais."
+                },
+                correct: "B",
+                theme: THEMES.TOPOGRAFIA,
+                explanation: "A fundamentação jurídica (subsunção da norma aos fatos do relatório) é desenvolvida detalhadamente no corpo do Voto. (Aula 7)."
+            },
+
+            // --- TEMA 3: GRAMÁTICA FORENSE E REGÊNCIA (15 Questões) ---
+            {
+                prompt: "Na escrita processual civil, o verbo 'implicar', quando empregado no sentido de 'acarretar' ou 'gerar como consequência', rege-se de qual forma?",
+                options: {
+                    A: "É transitivo indireto, exigindo a preposição 'em' (Ex: A conduta implica em nulidade).",
+                    B: "É transitivo direto, não admitindo a preposição 'em' (Ex: A conduta implica nulidade).",
+                    C: "É de regência facultativa com preposição 'a' (Ex: A conduta implica à nulidade).",
+                    D: "Exige crase obrigatória por se tratar de verbo de ação forense."
+                },
+                correct: "B",
+                theme: THEMES.GRAMATICA,
+                explanation: "No sentido de acarretar, 'implicar' é transitivo direto. O uso de 'implica em' constitui erro gramatical recorrente no foro (Aula 8, slide 4)."
+            },
+            {
+                prompt: "Em relação ao verbo 'assistir' em petições e relatórios, assinale a assertiva juridicamente e gramaticalmente correta:",
+                options: {
+                    A: "No sentido de 'prestar assistência', exige a preposição 'ao' (Ex: O advogado assiste ao réu).",
+                    B: "No sentido de 'ter direito', é transitivo indireto e rege a preposição 'a' (Ex: O direito assiste ao autor).",
+                    C: "Em qualquer acepção, trata-se de verbo de regência direta e sem preposição.",
+                    D: "Sua regência é idêntica à do verbo 'implicar', aceitando a partícula 'se' na voz passiva."
+                },
+                correct: "B",
+                theme: THEMES.GRAMATICA,
+                explanation: "'Assistir' no sentido de 'ajudar' é transitivo direto (Ex: O advogado assists o cliente). No sentido de pertencer por direito, é transitivo indireto, exigindo preposição (Ex: O direito assiste ao autor) (Aula 8, slide 5)."
+            },
+            {
+                prompt: "O verbo 'visar', frequentemente utilizado no pedido de reformas em instâncias superiores, comporta-se de qual maneira sob as normas cultas de regência?",
+                options: {
+                    A: "No sentido de 'ter por objetivo/objetivar', é transitivo indireto e exige preposição (Ex: A petição visa à reforma da sentença).",
+                    B: "É sempre transitivo direto, dispensando qualquer uso de acento grave (Ex: A petição visa a reforma).",
+                    C: "Comporta preposição 'em' facultativa quando o sujeito for pessoa jurídica.",
+                    D: "Exige obrigatoriamente substantivo masculino antecedido de crase forense."
+                },
+                correct: "A",
+                theme: THEMES.GRAMATICA,
+                explanation: "Quando possui a acepção de objetivar ou ter em vista, 'visar' é transitivo indireto. Logo, se o termo regido for feminino, haverá crase ('visa à reforma'). (Aula 8, slide 5)."
+            },
+            {
+                prompt: "Analise a regência do verbo 'proceder' no seguinte trecho de uma sentença de divórcio: 'O magistrado ________ ao exame das provas coligidas'. Preenche corretamente a lacuna:",
+                options: {
+                    A: "procedeu (sem preposição)",
+                    B: "procedeu à (com crase facultativa)",
+                    C: "procedeu (com preposição 'a' exigida, sem crase por ausência de artigo)",
+                    D: "procedeu ao (com preposição 'a' exigida e artigo masculino 'o')"
+                },
+                correct: "D",
+                theme: THEMES.GRAMATICA,
+                explanation: "No sentido de dar início ou realizar, o verbo 'proceder' é transitivo indireto e exige a preposição 'a'. Como o termo seguinte é 'exame' (masculino), ocorre a contração 'ao' ('procedeu ao exame'). (Aula 8, slide 5)."
+            },
+            {
+                prompt: "Considere a concordância verbal em expressões partitivas na petição: 'A maioria dos magistrados ________ favoravelmente ao réu'. Em termos de formalidade forense recomendada, qual a concordância preferível?",
+                options: {
+                    A: "voto (concordando com o réu)",
+                    B: "votou (concordando no singular com o núcleo 'maioria', preferível em textos formais)",
+                    C: "votaram (concordando apenas com o plural 'magistrados', sendo a única forma aceita)",
+                    D: "votará em (concordando com a preposição em voz reflexiva)"
+                },
+                correct: "B",
+                theme: THEMES.GRAMATICA,
+                explanation: "Nas expressões partitivas ('a maioria de', 'grande parte de'), embora o verbo possa concordar com o núcleo (singular) ou com o complemento (plural), a concordância no singular é preferível e mais prestigiosa em textos jurídicos formais (Aula 8, slide 6)."
+            },
+            {
+                prompt: "Sob as diretrizes de concordância da voz passiva sintética (com o uso do pronome apassivador 'se'), indique a redação gramaticalmente correta:",
+                options: {
+                    A: "Busca-se novas provas testemunhais no caso concreto.",
+                    B: "Alugam-se salas comerciais para escritórios de advocacia.",
+                    C: "Procede-se as averiguações de praxe policial.",
+                    D: "Visa-se os termos contratuais avençados."
+                },
+                correct: "B",
+                theme: THEMES.GRAMATICA,
+                explanation: "Na voz passiva sintética, o verbo deve concordar com o sujeito paciente. Se 'Salas comerciais são alugadas', o correto é 'Alugam-se salas'. (Aula 8, slide 6)."
+            },
+            {
+                prompt: "A crase é o pesadelo de muitos redatores jurídicos. Assinale a frase cuja ocorrência do acento grave é obrigatória de acordo com a norma culta:",
+                options: {
+                    A: "A petição inicial foi juntada à partir de hoje.",
+                    B: "Tivemos acesso às fls. 156 do volume principal.",
+                    C: "O juiz decidiu que o pagamento deve ser feito à prazo.",
+                    D: "Encaminho cópia do acórdão à Vossa Excelência."
+                },
+                correct: "B",
+                theme: THEMES.GRAMATICA,
+                explanation: "A crase é obrigatória antes de locuções adverbiais femininas, como 'às fls.'. É proibida antes de verbos ('a partir') e de substantivos masculinos ('a prazo'), bem como antes de pronomes de tratamento com 'Vossa' (Aula 8, slide 7)."
+            },
+            {
+                prompt: "Em qual dos casos abaixo o uso da crase é classificado como facultativo na redação de uma petição de acordo ou apelação?",
+                options: {
+                    A: "Quando nos referimos à entrega dos autos à Maria de Souza.",
+                    B: "No caso de encaminhamento de cópias das peças à sua cliente.",
+                    C: "Sempre que anteceder substantivos femininos no plural.",
+                    D: "As alternativas A e B estão corretas, pois referem-se a nome próprio feminino e pronome possessivo feminino singular."
+                },
+                correct: "D",
+                theme: THEMES.GRAMATICA,
+                explanation: "A crase é facultativa antes de nomes próprios femininos ('à Maria' ou 'a Maria') e de pronomes possessivos femininos no singular ('à sua cliente' ou 'a sua cliente') (Aula 8, slide 7)."
+            },
+            {
+                prompt: "Identifique o erro crasso de crase na seguinte notificação extrajudicial: 'O devedor deve pagar a dívida à partir do recebimento desta'. Por que esse uso está incorreto?",
+                options: {
+                    A: "Porque 'partir' é um verbo e não admite crase.",
+                    B: "Porque 'partir' é substantivo de regência reflexiva masculina.",
+                    C: "Porque a preposição antes de 'partir' deve ser facultativa.",
+                    D: "Porque o termo 'partir' exige concordância com expressões partitivas plurais."
+                },
+                correct: "A",
+                theme: THEMES.GRAMATICA,
+                explanation: "É proibido o uso de crase antes de verbos (como 'partir'). (Aula 8, slide 7)."
+            },
+            {
+                prompt: "Na frase 'Busca-se a verdade real no processo civil', o termo 'se' atua como:",
+                options: {
+                    A: "Partícula apassivadora de sujeito paciente, impondo que, caso o sujeito fosse 'verdades reais', o verbo iria ao plural ('Buscam-se').",
+                    B: "Índice de indeterminação do sujeito, mantendo o verbo obrigatoriamente no singular.",
+                    C: "Conectivo de concessão lógica argumentativa.",
+                    D: "Pronome reflexivo indicador de ato do juiz sentenciador."
+                },
+                correct: "A",
+                theme: THEMES.GRAMATICA,
+                explanation: "Trata-se de voz passiva sintética ('A verdade real é buscada'). Se alterado para o plural, o verbo concorda obrigatoriamente: 'Buscam-se as verdades reais'. (Aula 8, slide 6)."
+            },
+            {
+                prompt: "Assinale a alternativa que viola as regras de concordância verbal da voz passiva sintética com partícula 'se':",
+                options: {
+                    A: "Encontraram-se os documentos extraviados no cartório.",
+                    B: "Analisou-se os autos com presteza e acuidade.",
+                    C: "Reformaram-se as sentenças contraditórias dos juizados.",
+                    D: "Pleiteia-se a tutela provisória de urgência."
+                },
+                correct: "B",
+                theme: THEMES.GRAMATICA,
+                explanation: "O correto seria 'Analisaram-se os autos' (plural), pois o sujeito paciente 'os autos' está no plural (Os autos foram analisados). (Aula 8, slide 6)."
+            },
+            {
+                prompt: "Complete com a regência correta: 'A insurreição da parte contra a multa aplicada implica ____ anulação do ato administrativo'.",
+                options: {
+                    A: "na",
+                    B: "a",
+                    C: "à",
+                    D: "em"
+                },
+                correct: "B",
+                theme: THEMES.GRAMATICA,
+                explanation: "Sendo 'implicar' direto no sentido de acarretar, ele exige objeto direto sem preposição. Como 'anulação' é feminino, usa-se apenas o artigo definido 'a' ('implica a anulação'). Não há crase porque o verbo não rege preposição 'a'. (Aula 8, slide 4)."
+            },
+            {
+                prompt: "Em relação à concordância nominal e verbal forense, qual construção está em absoluta consonância com as normas gramaticais cultas?",
+                options: {
+                    A: "Grande parte dos juristas acolheram a nova tese.",
+                    B: "Grande parte dos juristas acolheu a nova tese.",
+                    C: "As alternativas A e B estão gramaticalmente corretas, sendo a concordância no singular (opção B) preferível na escrita jurídica formal.",
+                    D: "Nenhuma das anteriores, pois expressões partitivas anulam o sujeito."
+                },
+                correct: "C",
+                theme: THEMES.GRAMATICA,
+                explanation: "Ambas as concordâncias são aceitas pela norma padrão, contudo, em textos formais forenses de alta linhagem, prioriza-se a concordância com o núcleo no singular ('acolheu'). (Aula 8, slide 6)."
+            },
+            {
+                prompt: "A petição visa ____ concessão do efeito suspensivo. Indique o preenchimento correto da lacuna de acordo com a regência forense do verbo 'visar':",
+                options: {
+                    A: "a",
+                    B: "à",
+                    C: "na",
+                    D: "com a"
+                },
+                correct: "B",
+                theme: THEMES.GRAMATICA,
+                explanation: "O verbo 'visar' no sentido de pretender/objetivar exige preposição 'a' (transitivo indireto). Diante do substantivo feminino 'concessão', ocorre a crase obrigatória: 'visa à concessão' (Aula 8, slide 5)."
+            },
+            {
+                prompt: "Diga qual frase respeita plenamente as proibições do uso do acento indicador de crase na prática de elaboração de peças processuais:",
+                options: {
+                    A: "Estamos dispostos à colaborar com o andamento processual.",
+                    B: "A audiência ocorrerá a partir das quatorze horas.",
+                    C: "Esta decisão aplica-se à prazo determinado pelo juízo.",
+                    D: "Enviamos o documento à Vossa Senhoria."
+                },
+                correct: "B",
+                theme: THEMES.GRAMATICA,
+                explanation: "Em 'a partir', 'a colaborar', 'a prazo' e 'a Vossa Senhoria', a crase é proibida. A frase B respeita as regras ao não colocar o acento grave antes de verbo (partir). (Aula 8, slide 7)."
+            },
+
+            // --- TEMA 4: VISUAL LAW E REDAÇÃO SIMPLES (15 Questões) ---
+            {
+                prompt: "O que é o Visual Law, conforme a definição técnica contida na Resolução nº 347/2020 do Conselho Nacional de Justiça (CNJ)?",
+                options: {
+                    A: "Uma doutrina que defende o uso exclusivo de vídeos em substituição às petições iniciais escritas.",
+                    B: "Uma subespécie do Legal Design que utiliza elementos visuais (gráficos, fluxogramas, ícones) para tornar a comunicação do Direito mais clara e acessível.",
+                    C: "Um programa de computador obrigatório para formatação de sentenças criminais.",
+                    D: "Uma técnica arcaica de transcrição de ementas em cores chamativas."
+                },
+                correct: "B",
+                theme: THEMES.VISUAL_LAW,
+                explanation: "O Visual Law é parte do Legal Design e objetiva tornar os documentos jurídicos mais inteligíveis a qualquer leitor através do uso inteligente de recursos gráficos, conforme incentiva o CNJ (Aula 8, slide 8)."
+            },
+            {
+                prompt: "Quais são os dois princípios cardeais do Legal Design aplicados à elaboração de petições eletrônicas modernas no PJe?",
+                options: {
+                    A: "Prolixidade e Arcaísmo Linguístico.",
+                    B: "Erudição terminológica e complexidade procedimental.",
+                    C: "Empatia (foco no destinatário, como o assessor ou juiz) e Foco no Usuário (simplificar a jornada de leitura).",
+                    D: "Colorização berrante e uso ilimitado de QR Codes sem texto de apoio."
+                },
+                correct: "C",
+                theme: THEMES.VISUAL_LAW,
+                explanation: "O Legal Design foca em projetar peças pensando em quem lê (empatia por magistrados sobrecarregados) e no usuário final (para que o cálculo ou tese central esteja em destaque) (Aula 8, slide 9)."
+            },
+            {
+                prompt: "Na aplicação prática de Visual Law em processos judiciais complexos, qual é o recurso gráfico ideal para ilustrar uma cadeia cronológica de fatos que demonstre a ocorrência de prescrição?",
+                options: {
+                    A: "Um fluxograma de decisões interlocutórias.",
+                    B: "Uma Linha do Tempo (Timeline) visual e diagramada.",
+                    C: "Ícones de alerta coloridos em todas as páginas.",
+                    D: "Citações ementárias repetitivas em formato de tabelas."
+                },
+                correct: "B",
+                theme: THEMES.VISUAL_LAW,
+                explanation: "A linha do tempo é excelente e altamente recomendada para demonstrar visualmente transcursos de prazos, datas de sinistros ou cadeias cronológicas, facilitando a análise de prescrição pelo juiz. (Aula 8, slide 10)."
+            },
+            {
+                prompt: "Ao formatar uma petição inicial para o PJe (leitura em tela), o advogado deve adotar quais cuidados de hierarquia e legibilidade, de acordo com a Aula 8?",
+                options: {
+                    A: "Utilizar negrito em parágrafos inteiros para chamar a atenção.",
+                    B: "Adotar parágrafos curtos (máximo de 5 a 6 linhas), fontes digitais legíveis (Arial, Calibri, Roboto) e negritos estratégicos apenas em palavras-chave.",
+                    C: "Escrever textos longos e sem espaçamentos para poupar o carregamento de páginas em PDF.",
+                    D: "Empregar cores fluorescentes e fontes cursivas imitando assinaturas físicas."
+                },
+                correct: "B",
+                theme: THEMES.VISUAL_LAW,
+                explanation: "Telas cansam a vista do julgador. Parágrafos de 5 a 6 linhas e fontes limpas (sem serifa como Arial ou Roboto) aumentam a retenção e o foco na leitura da peça jurídica (Aula 8, slide 11-12)."
+            },
+            {
+                prompt: "Qual o papel dos links e QR Codes inseridos em petições eletrônicas segundo as tendências modernas e guias de estilo dos Tribunais Superiores?",
+                options: {
+                    A: "Substituir integralmente a petição escrita, bastando juntar uma página em branco com um QR Code.",
+                    B: "Remeter o julgador a vídeos de sustentação oral resumida, depoimentos gravados ou documentos volumosos, economizando espaço na petição principal.",
+                    C: "Validar judicialmente o uso de assinaturas de testemunhas não qualificadas.",
+                    D: "Cumprir um papel estético, sem que haja necessidade de funcionamento real dos links."
+                },
+                correct: "B",
+                theme: THEMES.VISUAL_LAW,
+                explanation: "Links e QR Codes complementam a peça principal, permitindo que mídias pesadas (como vídeos de audiência) sejam acessadas sem inflar o arquivo PDF da petição inicial (Aula 8, slide 12)."
+            },
+            {
+                prompt: "Dentre as seguintes alternativas de reescrita, qual exemplifica a correta conversão de um texto forense complexo para a 'Linguagem Simples' recomendada pelas boas práticas?",
+                options: {
+                    A: "Original: 'O requerente vem solicitar o adimplemento da obrigação pecuniária supracitada' -> Reescrita: 'O autor pede o pagamento da dívida citada acima.'",
+                    B: "Original: 'O devedor quedou-se inerte' -> Reescrita: 'O réu dormiu no ponto administrativo de sua contestação.'",
+                    C: "Original: 'O direito assiste ao autor' -> Reescrita: 'O autor assiste o direito de ter causa ganha.'",
+                    D: "Original: 'Exordial apresentada intempestivamente' -> Reescrita: 'Apelação final mandada depois do prazo final definitivo.'"
+                },
+                correct: "A",
+                theme: THEMES.VISUAL_LAW,
+                explanation: "A alternativa A simplifica termos rebuscados (adimplemento -> pagamento, supracitada -> citada acima) sem perder o rigor conceitual do direito. (Aula 9, slide 12)."
+            },
+            {
+                prompt: "Linguagem Simples na esfera do Direito significa:",
+                options: {
+                    A: "Utilizar vocabulário pobre, gírias e desrespeitar os ritos institucionais.",
+                    B: "Comunicar com clareza, objetividade, organização e eficácia, eliminando barreiras à compreensão sem perder a precisão jurídica.",
+                    C: "Redigir petições em formato de quadrinhos (HQ) infantis.",
+                    D: "Traduzir todas as leis para o latim vulgar."
+                },
+                correct: "B",
+                theme: THEMES.VISUAL_LAW,
+                explanation: "Linguagem simples NÃO significa linguagem pobre. Trata-se de uma técnica de comunicação eficiente que preza pela clareza do texto para o usuário, poupando tempo judicial (Aula 9, slide 8)."
+            },
+            {
+                prompt: "Ao redigir um e-mail profissional de encaminhamento de contrato para análise de um cliente, qual deve ser a estrutura ideal e o teor do campo 'Assunto'?",
+                options: {
+                    A: "Assunto: 'DOCUMENTO' ou 'OI' - Texto informal e direto ('Dá uma olhada aí no negócio').",
+                    B: "Assunto: 'Envio de contrato para conferência' - Saudação formal, objetivo claro logo de início, indicação de prazo, encerramento cordial e assinatura.",
+                    C: "Assunto em branco - Início direto no corpo do e-mail com palavras de juridiquês complexo para impor autoridade.",
+                    D: "Assunto: 'Notificação urgente final' - Texto de cobrança genérico e agressivo."
+                },
+                correct: "B",
+                theme: THEMES.VISUAL_LAW,
+                explanation: "Um bom e-mail profissional exige assunto claro, saudação, mensagem objetiva informando o prazo de resposta, despedida educada e assinatura profissional (Aula 9, slide 17-23)."
+            },
+            {
+                prompt: "Qual é a principal finalidade da Notificação Extrajudicial no cotidiano do advogado?",
+                options: {
+                    A: "Iniciar um litígio processual perante a vara cível competente de forma impositiva.",
+                    B: "Constituir prova e buscar resolver conflitos de forma pacífica, rápida e sem a necessidade de instauração de um processo judicial lento.",
+                    C: "Intimar testemunhas para prestarem depoimentos em juízo criminal.",
+                    D: "Aplicar multas pecuniárias administrativas em nome do Tribunal de Justiça."
+                },
+                correct: "B",
+                theme: THEMES.VISUAL_LAW,
+                explanation: "A notificação extrajudicial visa solucionar lides sem a máquina judiciária, formalizando o problema e abrindo canal para composição amigável das partes (Aula 9, slide 24)."
+            },
+            {
+                prompt: "Identifique os elementos estruturais obrigatórios de uma Notificação Extrajudicial eficiente:",
+                options: {
+                    A: "1. Identificação das partes; 2. Descrição objetiva do problema; 3. Pedido claro; 4. Prazo de resposta; 5. Consequências jurídicas em caso de inércia.",
+                    B: "1. Citações do STJ; 2. Uso intensivo de latins e termos como 'outrossim'; 3. Ameaças de prisão imediata.",
+                    C: "1. Desenhos esquemáticos; 2. Links de vídeo de acusação; 3. Sem menção a prazos para manter a surpresa.",
+                    D: "1. Identificação de bens penhoráveis; 2. Assinatura do juiz corregedor; 3. Relatório analítico de 50 páginas."
+                },
+                correct: "A",
+                theme: THEMES.VISUAL_LAW,
+                explanation: "Estes cinco elementos estruturam com perfeição uma notificação extrajudicial elegante, firme e com alto potencial de resolução (Aula 9, slide 25-26)."
+            },
+            {
+                prompt: "Quais são os erros mais comuns apontados na elaboração de notificações extrajudiciais que obstam o acordo e ferem a ética profissional?",
+                options: {
+                    A: "Escrever textos objetivos e usar formatação limpa e legível.",
+                    B: "Ameaçar, ofender a outra parte, redigir com raiva e agressividade, e utilizar textos gigantescos e rebuscados sem necessidade prática.",
+                    C: "Indicar prazos razoáveis para pagamento (ex: 5 dias em aluguéis).",
+                    D: "Nenhuma das anteriores."
+                },
+                correct: "B",
+                theme: THEMES.VISUAL_LAW,
+                explanation: "A notificação não deve ser uma arma de ataque pessoal ou desabafo emocional. Deve ser uma peça técnica, firme, porém respeitosa, evitando-se o tom agressivo que emperra conciliações (Aula 9, slide 29)."
+            },
+            {
+                prompt: "Converta a expressão arcaica 'O devedor quedou-se inerte' para uma linguagem simples e eficaz, conforme ensinado na Oficina de Redação Prática:",
+                options: {
+                    A: "O réu adimpliu de forma parcial e inopinada.",
+                    B: "A parte devedora permaneceu dormindo no processo cognitivo.",
+                    C: "O devedor não se manifestou (ou não respondeu).",
+                    D: "O devedor perpetrou omissão sistêmica injustificada."
+                },
+                correct: "C",
+                theme: THEMES.VISUAL_LAW,
+                explanation: "A tradução de 'quedar-se inerte' é 'não responder', 'não se manifestar' ou 'permanecer em silêncio'. Simplicidade e clareza objetivas (Aula 9, slide 14)."
+            },
+            {
+                prompt: "Substitua de forma adequada os termos forenses 'exordial', 'adimplemento' e 'outrossim' pelos seus correspondentes na linguagem simples:",
+                options: {
+                    A: "Petição inicial, pagamento, além disso.",
+                    B: "Recurso, inadimplência, todavia.",
+                    C: "Sentença, contrato, bem como.",
+                    D: "Acórdão, cobrança, conforme."
+                },
+                correct: "A",
+                theme: THEMES.VISUAL_LAW,
+                explanation: "Exordial equivale a petição inicial; adimplemento equivale a pagamento; outrossim equivale a além disso. Substituições que purgam o juridiquês arcaico (Aula 9, slide 12)."
+            },
+            {
+                prompt: "O uso excessivo de termos como 'alfandegamento' ou 'despiciendo' em um caso simples de cobrança de honorários configura vício de:",
+                options: {
+                    A: "Cacofonia anafórica.",
+                    B: "Ambiguidade estrutural de regência verbal.",
+                    C: "Prolixidade e barreira à comunicação jurídica.",
+                    D: "Pleonasmo vicioso imposto pelo Código de Processo Civil."
+                },
+                correct: "C",
+                theme: THEMES.VISUAL_LAW,
+                explanation: "Dificultar a comunicação verbal com termos extremamente eruditos e sem aplicação prática no caso simples configura mera prolixidade, criando barreiras à comunicação (Aula 6, questão 5)."
+            },
+            {
+                prompt: "Conforme o Superior Tribunal de Justiça (STJ), os guias de estilo que incentivam a brevidade e o uso de recursos de Visual Law demonstram que:",
+                options: {
+                    A: "A estética gráfica e visual deve sempre substituir o conteúdo da fundamentação de mérito do advogado.",
+                    B: "A estética gráfica e visual deve sempre servir à funcionalidade jurídica, nunca substituí-la.",
+                    C: "As peças curtas violam o princípio da ampla defesa recursal.",
+                    D: "O uso de QR Codes é proibido sob pena de não conhecimento do recurso."
+                },
+                correct: "B",
+                theme: THEMES.VISUAL_LAW,
+                explanation: "O Visual Law serve para organizar e ressaltar informações cruciais (funcionalidade), e jamais deve ser usado como mero adereço estético vazio que mascara a ausência de boa fundamentação de direito. (Aula 8, slide 13)."
+            }
+        ];
+
+        // Variáveis globais do sistema
+        let currentQuestionIdx = 0;
+        let selectedAnswers = {}; // Mapeamento {questionIdx: "A"|"B"|"C"|"D"}
+        let flaggedQuestions = {}; // Mapeamento {questionIdx: true|false}
+        let timerInterval = null;
+        let totalTimeSeconds = 120 * 60; // 120 minutos
+        let isStarted = false;
+        let isFinished = false;
+
+        // Ao carregar a página
+        window.onload = function () {
+            // Verificar modo escuro no localStorage ou sistema
+            if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia(
+                    '(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                document.getElementById('themeIconSun').classList.remove('hidden');
+                document.getElementById('themeIconMoon').classList.add('hidden');
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.getElementById('themeIconSun').classList.add('hidden');
+                document.getElementById('themeIconMoon').classList.remove('hidden');
+            }
+
+            // Verificar se há progresso salvo no LocalStorage
+            checkSavedProgress();
+        };
+
+        // Gerenciar Modo Escuro
+        function toggleDarkMode() {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                document.getElementById('themeIconSun').classList.add('hidden');
+                document.getElementById('themeIconMoon').classList.remove('hidden');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+                document.getElementById('themeIconSun').classList.remove('hidden');
+                document.getElementById('themeIconMoon').classList.add('hidden');
+            }
+        }
+
+        // Verificar localStorage
+        function checkSavedProgress() {
+            if (localStorage.getItem('simulado_saved_answers')) {
+                document.getElementById('savedSessionNotice').classList.remove('hidden');
+                document.getElementById('startActionContainer').classList.add('hidden');
+            } else {
+                document.getElementById('savedSessionNotice').classList.add('hidden');
+                document.getElementById('startActionContainer').classList.remove('hidden');
+            }
+        }
+
+        // Restaurar sessão salva
+        function restoreSession() {
+            try {
+                selectedAnswers = JSON.parse(localStorage.getItem('simulado_saved_answers')) || {};
+                flaggedQuestions = JSON.parse(localStorage.getItem('simulado_saved_flags')) || {};
+                currentQuestionIdx = parseInt(localStorage.getItem('simulado_saved_current_idx')) || 0;
+                totalTimeSeconds = parseInt(localStorage.getItem('simulado_saved_time_left')) || (120 * 60);
+
+                startQuiz(true); // Inicia pulando a limpeza
+            } catch (e) {
+                console.error("Falha ao restaurar dados salvos", e);
+                clearSavedProgressAndStart();
+            }
+        }
+
+        // Limpar progresso e iniciar do zero
+        function clearSavedProgressAndStart() {
+            localStorage.removeItem('simulado_saved_answers');
+            localStorage.removeItem('simulado_saved_flags');
+            localStorage.removeItem('simulado_saved_current_idx');
+            localStorage.removeItem('simulado_saved_time_left');
+
+            selectedAnswers = {};
+            flaggedQuestions = {};
+            currentQuestionIdx = 0;
+            totalTimeSeconds = 120 * 60;
+
+            checkSavedProgress();
+            startQuiz();
+        }
+
+        // Iniciar Simulado
+        function startQuiz(isRestoring = false) {
+            isStarted = true;
+            isFinished = false;
+
+            // Esconder tela inicial, mostrar simulado
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('quizContainer').classList.remove('hidden');
+            document.getElementById('headerTimer').classList.remove('hidden');
+
+            // Inicializar cronômetro
+            startTimer();
+
+            // Renderizar Grade Lateral de Questões
+            renderGridNavigator();
+
+            // Exibir questão atual
+            showQuestion(currentQuestionIdx);
+
+            // Atualizar contadores
+            updateCounters();
+        }
+
+        // Salvar progresso no LocalStorage periodicamente
+        function saveProgressToLocalStorage() {
+            if (!isStarted || isFinished) return;
+            localStorage.setItem('simulado_saved_answers', JSON.stringify(selectedAnswers));
+            localStorage.setItem('simulado_saved_flags', JSON.stringify(flaggedQuestions));
+            localStorage.setItem('simulado_saved_current_idx', currentQuestionIdx.toString());
+            localStorage.setItem('simulado_saved_time_left', totalTimeSeconds.toString());
+        }
+
+        // Limpar todos os dados salvos após conclusão voluntária
+        function clearSavedProgressAll() {
+            localStorage.removeItem('simulado_saved_answers');
+            localStorage.removeItem('simulado_saved_flags');
+            localStorage.removeItem('simulado_saved_current_idx');
+            localStorage.removeItem('simulado_saved_time_left');
+        }
+
+        // Gerenciador do Temporizador
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+
+            updateTimerDisplay();
+
+            timerInterval = setInterval(() => {
+                totalTimeSeconds--;
+                updateTimerDisplay();
+
+                // Salvar progresso a cada segundo
+                if (totalTimeSeconds % 10 === 0) {
+                    saveProgressToLocalStorage();
+                }
+
+                if (totalTimeSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    autoSubmitQuiz();
+                }
+            }, 1000);
+        }
+
+        // Atualizar display visual do Timer e cores de alerta
+        function updateTimerDisplay() {
+            const h = Math.floor(totalTimeSeconds / 3600);
+            const m = Math.floor((totalTimeSeconds % 3600) / 60);
+            const s = totalTimeSeconds % 60;
+
+            const formattedTime =
+                `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+
+            // Displays
+            const timerDisplay = document.getElementById('timerDisplay');
+            const headerTimer = document.getElementById('headerTimer');
+
+            timerDisplay.innerText = formattedTime;
+            headerTimer.innerText = formattedTime;
+
+            // Tratamento das cores de alertas
+            const minutesLeft = totalTimeSeconds / 60;
+
+            // Resetar classes
+            timerDisplay.className = "text-3xl font-extrabold tracking-widest mt-1 ";
+            headerTimer.className = "px-3 py-1.5 rounded-md text-sm font-semibold tracking-wider ";
+
+            if (minutesLeft <= 5) {
+                // Perigo (Vermelho)
+                timerDisplay.className += "text-red-600 dark:text-red-400 animate-pulse";
+                headerTimer.className += "bg-red-100 dark:bg-red-950 text-red-600 dark:text-red-400 animate-pulse";
+            } else if (minutesLeft <= 10) {
+                // Aviso Urgente (Laranja)
+                timerDisplay.className += "text-orange-600 dark:text-orange-400";
+                headerTimer.className += "bg-orange-100 dark:bg-orange-900/40 text-orange-600 dark:text-orange-400";
+            } else if (minutesLeft <= 30) {
+                // Atenção (Amarelo)
+                timerDisplay.className += "text-amber-600 dark:text-amber-400";
+                headerTimer.className += "bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400";
+            } else {
+                // Normal
+                timerDisplay.className += "text-slate-900 dark:text-white";
+                headerTimer.className += "bg-slate-100 dark:bg-slate-700 text-slate-800 dark:text-slate-200";
+            }
+        }
+
+        // Exibir Questão
+        function showQuestion(index) {
+            currentQuestionIdx = index;
+            const q = QUESTIONS_DATABASE[index];
+
+            // Atualizar interface
+            document.getElementById('currentQuestionNum').innerText = (index + 1);
+            document.getElementById('themeBadge').innerText = q.theme;
+            document.getElementById('questionPrompt').innerText = q.prompt;
+
+            // Renderizar opções de resposta
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+
+            const optionKeys = ['A', 'B', 'C', 'D'];
+            optionKeys.forEach(key => {
+                const isSelected = selectedAnswers[index] === key;
+
+                // Div de opção
+                const optDiv = document.createElement('div');
+                optDiv.onclick = () => selectOption(index, key);
+                optDiv.className = `group flex items-center p-4 rounded-xl border cursor-pointer transition duration-150 ${
+                    isSelected 
+                        ? 'bg-blue-50/70 border-blue-600 dark:bg-blue-950/30 dark:border-blue-500' 
+                        : 'bg-white border-slate-200 dark:bg-slate-800 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-750'
+                }`;
+
+                // Círculo Radio Customizado
+                const radioCircle = document.createElement('div');
+                radioCircle.className = `w-5 h-5 rounded-full flex items-center justify-center border-2 mr-4 transition ${
+                    isSelected 
+                        ? 'border-blue-600 dark:border-blue-500' 
+                        : 'border-slate-300 dark:border-slate-500 group-hover:border-slate-400'
+                }`;
+                if (isSelected) {
+                    const dot = document.createElement('div');
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-blue-600 dark:bg-blue-500';
+                    radioCircle.appendChild(dot);
+                }
+
+                // Letra Identificadora
+                const labelText = document.createElement('span');
+                labelText.className = `font-bold mr-2 text-sm ${
+                    isSelected ? 'text-blue-700 dark:text-blue-400' : 'text-slate-500'
+                }`;
+                labelText.innerText = `${key})`;
+
+                // Enunciado da opção
+                const optText = document.createElement('span');
+                optText.className = `text-xs sm:text-sm ${
+                    isSelected ? 'text-blue-900 dark:text-blue-200 font-semibold' : 'text-slate-700 dark:text-slate-300'
+                }`;
+                optText.innerText = q.options[key];
+
+                optDiv.appendChild(radioCircle);
+                optDiv.appendChild(labelText);
+                optDiv.appendChild(optText);
+                container.appendChild(optDiv);
+            });
+
+            // Atualizar status do botão Anterior
+            const prevBtn = document.getElementById('prevBtn');
+            prevBtn.disabled = index === 0;
+
+            // Atualizar texto do botão Próxima (para Concluir se for a última)
+            const nextBtn = document.getElementById('nextBtn');
+            if (index === QUESTIONS_DATABASE.length - 1) {
+                nextBtn.innerText = "Revisar/Concluir";
+                nextBtn.className =
+                    "px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold rounded-lg transition";
+            } else {
+                nextBtn.innerText = "Próxima";
+                nextBtn.className =
+                    "px-5 py-2 bg-blue-800 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-sm font-semibold rounded-lg transition";
+            }
+
+            // Atualizar Flag de revisão visual
+            updateFlagButtonUI();
+
+            // Atualizar destaque na grade lateral
+            updateGridActive();
+
+            // Salvar no LocalStorage para persistir estado da questão atual
+            saveProgressToLocalStorage();
+        }
+
+        // Selecionar Opção
+        function selectOption(qIdx, optionKey) {
+            selectedAnswers[qIdx] = optionKey;
+
+            // Re-renderizar questão e grade
+            showQuestion(qIdx);
+            updateCounters();
+
+            // Animação leve na grade
+            const gridBtn = document.getElementById(`grid-btn-${qIdx}`);
+            if (gridBtn) {
+                gridBtn.className = getGridBtnClass(qIdx);
+            }
+        }
+
+        // Ativar/Desativar Flag de Revisão
+        function toggleFlagCurrentQuestion() {
+            flaggedQuestions[currentQuestionIdx] = !flaggedQuestions[currentQuestionIdx];
+            updateFlagButtonUI();
+            updateCounters();
+
+            // Atualizar grade lateral
+            const gridBtn = document.getElementById(`grid-btn-${currentQuestionIdx}`);
+            if (gridBtn) {
+                gridBtn.className = getGridBtnClass(currentQuestionIdx);
+            }
+        }
+
+        // Atualizar Aparência do Botão de Flag
+        function updateFlagButtonUI() {
+            const isFlagged = flaggedQuestions[currentQuestionIdx];
+            const icon = document.getElementById('flagIcon');
+            const text = document.getElementById('flagText');
+
+            if (isFlagged) {
+                icon.className = "w-4 h-4 fill-amber-500 text-amber-500";
+                text.innerText = "Marcado para Revisão";
+                text.className = "text-xs font-semibold text-amber-500";
+            } else {
+                icon.className = "w-4 h-4 fill-none text-slate-500 dark:text-slate-400";
+                text.innerText = "Marcar para Revisar";
+                text.className = "text-xs font-medium text-slate-500 dark:text-slate-400";
+            }
+        }
+
+        // Navegação de Próximo / Anterior
+        function nextQuestion() {
+            if (currentQuestionIdx < QUESTIONS_DATABASE.length - 1) {
+                showQuestion(currentQuestionIdx + 1);
+            } else {
+                // Chegou na última, incentivar revisão ou finalizar
+                triggerConfirmFinalize();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIdx > 0) {
+                showQuestion(currentQuestionIdx - 1);
+            }
+        }
+
+        // Renderizar Grade de Botões Lateral (1 a 60)
+        function renderGridNavigator() {
+            const grid = document.getElementById('gridNavigator');
+            grid.innerHTML = '';
+
+            for (let i = 0; i < QUESTIONS_DATABASE.length; i++) {
+                const btn = document.createElement('button');
+                btn.id = `grid-btn-${i}`;
+                btn.innerText = (i + 1);
+                btn.className = getGridBtnClass(i);
+                btn.onclick = () => showQuestion(i);
+                grid.appendChild(btn);
+            }
+        }
+
+        // Definir estilo dinâmico do botão na grade de navegação
+        function getGridBtnClass(i) {
+            let base =
+                "h-9 w-9 rounded-lg text-xs font-bold transition duration-150 flex items-center justify-center border ";
+
+            const isCurrent = i === currentQuestionIdx;
+            const isAnswered = selectedAnswers[i] !== undefined;
+            const isFlagged = flaggedQuestions[i] === true;
+
+            if (isCurrent) {
+                return base +
+                    "bg-blue-100 dark:bg-blue-900 border-blue-600 text-blue-800 dark:text-blue-300 ring-2 ring-blue-500/50";
+            }
+            if (isFlagged) {
+                return base + "bg-amber-400 border-amber-500 text-slate-900";
+            }
+            if (isAnswered) {
+                return base +
+                    "bg-slate-200 dark:bg-slate-700 border-slate-350 dark:border-slate-600 text-slate-700 dark:text-slate-200";
+            }
+            return base +
+                "bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-700";
+        }
+
+        // Atualizar destaque de ativo na grade lateral
+        function updateGridActive() {
+            for (let i = 0; i < QUESTIONS_DATABASE.length; i++) {
+                const btn = document.getElementById(`grid-btn-${i}`);
+                if (btn) {
+                    btn.className = getGridBtnClass(i);
+                }
+            }
+        }
+
+        // Atualizar contadores em tempo real
+        function updateCounters() {
+            const answeredCount = Object.keys(selectedAnswers).length;
+            const flaggedCount = Object.values(flaggedQuestions).filter(f => f === true).length;
+
+            document.getElementById('answeredCounter').innerText = `${answeredCount} / 60`;
+            document.getElementById('flaggedCounter').innerText = flaggedCount;
+
+            // Progresso percentual para a barra lineal
+            const progressPct = ((answeredCount / QUESTIONS_DATABASE.length) * 100).toFixed(2);
+            document.getElementById('progressBar').style.width = `${progressPct}%`;
+        }
+
+        // Acionar confirmação antes do fechamento
+        function triggerConfirmFinalize() {
+            const answeredCount = Object.keys(selectedAnswers).length;
+
+            document.getElementById('modalAnswered').innerText = `${answeredCount} de 60 Respondidas`;
+
+            const h = Math.floor(totalTimeSeconds / 3600);
+            const m = Math.floor((totalTimeSeconds % 3600) / 60);
+            const s = totalTimeSeconds % 60;
+            document.getElementById('modalTime').innerText =
+                `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+
+            document.getElementById('confirmFinalizeModal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmFinalizeModal').classList.add('hidden');
+        }
+
+        // Envio automático se o tempo expirar
+        function autoSubmitQuiz() {
+            closeConfirmModal();
+            // Notificação visual (substituto amigável para alert)
+            const warningEl = document.createElement('div');
+            warningEl.className =
+                "fixed bottom-5 right-5 bg-red-600 text-white px-6 py-4 rounded-xl shadow-2xl z-50 transition-all font-bold text-sm duration-500";
+            warningEl.innerText = "TEMPO ESGOTADO! Enviando simulado automaticamente...";
+            document.body.appendChild(warningEl);
+
+            setTimeout(() => {
+                warningEl.remove();
+                submitQuizFinal();
+            }, 3000);
+        }
+
+        // Cálculo e geração da Tela de Resultados
+        function submitQuizFinal() {
+            isFinished = true;
+            clearInterval(timerInterval);
+            closeConfirmModal();
+            clearSavedProgressAll(); // Purgar estado temporário salvável do LocalStorage
+
+            // Esconder painéis de resolução
+            document.getElementById('quizContainer').classList.add('hidden');
+            document.getElementById('headerTimer').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.remove('hidden');
+
+            // Métricas
+            let corrects = 0;
+            let wrongs = 0;
+            const topicScores = {}; // {tema: {acertos: 0, total: 0}}
+
+            // Inicializar contadores de temas
+            Object.values(THEMES).forEach(theme => {
+                topicScores[theme] = {
+                    correct: 0,
+                    total: 0
+                };
+            });
+
+            QUESTIONS_DATABASE.forEach((q, idx) => {
+                const choice = selectedAnswers[idx] || "Sem resposta";
+                const isCorrect = choice === q.correct;
+
+                topicScores[q.theme].total++;
+
+                if (isCorrect) {
+                    corrects++;
+                    topicScores[q.theme].correct++;
+                } else {
+                    wrongs++;
+                }
+            });
+
+            const totalQuestions = QUESTIONS_DATABASE.length;
+            const accuracyPct = Math.round((corrects / totalQuestions) * 100);
+            const finalScore = ((corrects / totalQuestions) * 10).toFixed(1);
+
+            // Tempo utilizado
+            const totalElapsedSec = (120 * 60) - totalTimeSeconds;
+            const elapsedM = Math.floor(totalElapsedSec / 60);
+            const elapsedS = totalElapsedSec % 60;
+            const usedTimeStr = `${elapsedM} min e ${elapsedS} s`;
+
+            // Horário de conclusão
+            const now = new Date();
+            const timeStr = now.toLocaleDateString() + ' às ' + now.toLocaleTimeString([], {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            // Exibir no painel principal
+            document.getElementById('finishTimeDisplay').innerText = timeStr;
+            document.getElementById('usedTimeDisplay').innerText = usedTimeStr;
+            document.getElementById('scoreNum').innerText = finalScore;
+            document.getElementById('accuracyPercent').innerText = `${accuracyPct}%`;
+            document.getElementById('correctNum').innerText = corrects;
+            document.getElementById('wrongNum').innerText = wrongs;
+
+            // Categoria de Desempenho
+            const badge = document.getElementById('badgeDesempenho');
+            let ratingText = "";
+            let badgeClass = "px-3 py-1 text-xs font-bold rounded-full uppercase tracking-wider ";
+
+            if (accuracyPct >= 90) {
+                ratingText = "🏆 Excelente";
+                badgeClass += "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-400";
+            } else if (accuracyPct >= 80) {
+                ratingText = "🥇 Muito Bom";
+                badgeClass += "bg-blue-100 text-blue-800 dark:bg-blue-950/50 dark:text-blue-400";
+            } else if (accuracyPct >= 70) {
+                ratingText = "🥈 Bom";
+                badgeClass += "bg-teal-100 text-teal-800 dark:bg-teal-950/50 dark:text-teal-400";
+            } else if (accuracyPct >= 60) {
+                ratingText = "🥉 Regular";
+                badgeClass += "bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-400";
+            } else {
+                ratingText = "⚠️ Necessita Reforço";
+                badgeClass += "bg-rose-100 text-rose-800 dark:bg-rose-950/50 dark:text-rose-400";
+            }
+            badge.innerText = ratingText;
+            badge.className = badgeClass;
+
+            // Gráfico de Pizza Donut Dinâmico
+            const donutSegment = document.getElementById('donutAccuracySegment');
+            donutSegment.setAttribute('stroke-dasharray', `${accuracyPct}, 100`);
+            document.getElementById('donutCenterText').innerText = `${accuracyPct}%`;
+
+            // Aproveitamento por Temas (Barras Visuais)
+            const topicsContainer = document.getElementById('topicsAnalyticContainer');
+            topicsContainer.innerHTML = '';
+
+            let strongestTheme = "";
+            let strongestPct = -1;
+            let weakestTheme = "";
+            let weakestPct = 101;
+
+            Object.keys(topicScores).forEach(themeName => {
+                const data = topicScores[themeName];
+                const pct = data.total > 0 ? Math.round((data.correct / data.total) * 100) : 0;
+
+                if (pct > strongestPct) {
+                    strongestPct = pct;
+                    strongestTheme = themeName;
+                }
+                if (pct < weakestPct) {
+                    weakestPct = pct;
+                    weakestTheme = themeName;
+                }
+
+                const themeBlock = document.createElement('div');
+                themeBlock.className = "space-y-1.5";
+                themeBlock.innerHTML = `
+                    <div class="flex justify-between text-xs font-semibold">
+                        <span class="text-slate-600 dark:text-slate-300 truncate max-w-[220px]">${themeName}</span>
+                        <span class="text-slate-900 dark:text-white">${pct}% (${data.correct}/${data.total})</span>
+                    </div>
+                    <div class="w-full bg-slate-100 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
+                        <div class="bg-blue-600 h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                    </div>
+                `;
+                topicsContainer.appendChild(themeBlock);
+            });
+
+            document.getElementById('strongestThemeText').innerText = `${strongestTheme} (${strongestPct}%)`;
+            document.getElementById('weakestThemeText').innerText = `${weakestTheme} (${weakestPct}%)`;
+
+            // Gerador de Recomendações Dinâmicas baseadas na fraqueza identificada
+            generateRecommendations(weakestTheme, accuracyPct);
+
+            // Gerar Caderno de Revisão com as 60 questões
+            generateDetailedRevision();
+
+            // Rolar até o topo da página para visualização
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Geração inteligente de recomendações baseadas no tema mais fraco
+        function generateRecommendations(weakest, overallPct) {
+            const paragraph = document.getElementById('recommendationParagraph');
+            let text = "";
+
+            if (overallPct >= 90) {
+                text =
+                    "Parabéns! Seu desempenho geral demonstra excelente nível de domínio da linguagem jurídica, técnica formal e Visual Law. Como dica de alta performance, atente-se aos detalhes de regência do verbo 'implicar' (sempre direto) e certifique-se de prever todas as 6 consequências na redação de notificações para afastar qualquer risco de alegações de má-fé em contendas reais.";
+            } else {
+                switch (weakest) {
+                    case THEMES.VICIOS:
+                        text =
+                            "Notamos maior necessidade de atenção nos Vícios de Linguagem. Recomendamos revisar minuciosamente a Aula 6: busque reescrever as petições antigas focando na eliminação sistemática do pronome possessivo 'seu' para prevenir a ambiguidade. Além disso, leia em voz alta suas orações para flagrar cacofonias indesejáveis como 'por cada' e 'vi dela' antes da submissão processual.";
+                        break;
+                    case THEMES.TOPOGRAFIA:
+                        text =
+                            "Identificamos oportunidade de aprimoramento em Topografia do Acórdão e Coesão. Revise a Aula 7, dedicando tempo extra para destrinchar a exata e restrita finalidade da ementa frente ao dispositivo vinculante. Nos treinos de escrita, exercite a coesão referencial anafórica com pronomes demonstrativos adequados para purgar repetições e fortificar o tópico frasal dos seus parágrafos padrão.";
+                        break;
+                    case THEMES.GRAMATICA:
+                        text =
+                            "Seu calcanhar de aquiles reside na Gramática Forense e Regência de Verbos. Dedique estudo direcionado às lâminas da Aula 8. Fixe que o verbo 'implicar' não aceita a preposição 'em', e que 'visar' com sentido de almejar sempre rege crase ('visa à reforma'). Faça testes adicionais sobre voz passiva sintética para nunca errar a concordância do pronome 'se' com o sujeito paciente.";
+                        break;
+                    case THEMES.VISUAL_LAW:
+                        text =
+                            "Seu foco de melhoria deve ser em Visual Law, Notificações e Redação Prática. Estude com empenho as Aulas 8 e 9. Lembre-se de que parágrafos devem ter de 5 a 6 linhas no máximo e as fontes digitais preferenciais para o PJe são sem serifa (Calibri ou Roboto). Na redação de notificações, expurgue termos carregados emocionalmente e priorize a clareza para viabilizar composições extrajudiciais.";
+                        break;
+                }
+            }
+            paragraph.innerText = text;
+        }
+
+        // Criar seção completa de revisão
+        function generateDetailedRevision() {
+            const container = document.getElementById('revisionContainer');
+            container.innerHTML = '';
+
+            QUESTIONS_DATABASE.forEach((q, idx) => {
+                const choice = selectedAnswers[idx] || "Não respondida";
+                const isCorrect = choice === q.correct;
+
+                const card = document.createElement('div');
+                card.className = `p-5 rounded-xl border transition-colors ${
+                    isCorrect 
+                        ? 'bg-emerald-50/40 border-emerald-200 dark:bg-emerald-950/10 dark:border-emerald-900/50' 
+                        : 'bg-rose-50/40 border-rose-200 dark:bg-rose-950/10 dark:border-rose-900/50'
+                }`;
+
+                // Cabeçalho da revisão da questão
+                const header = document.createElement('div');
+                header.className = "flex justify-between items-start gap-4 mb-3";
+
+                const numText = document.createElement('span');
+                numText.className = "text-xs font-bold uppercase tracking-wider text-slate-400";
+                numText.innerText = `Questão ${idx + 1} • ${q.theme}`;
+
+                const badge = document.createElement('span');
+                if (isCorrect) {
+                    badge.className =
+                        "px-2 py-0.5 bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 font-bold text-[10px] rounded flex items-center space-x-1";
+                    badge.innerHTML = `
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                        </svg>
+                        <span>Acertou</span>
+                    `;
+                } else {
+                    badge.className =
+                        "px-2 py-0.5 bg-rose-100 dark:bg-rose-900/40 text-rose-800 dark:text-rose-300 font-bold text-[10px] rounded flex items-center space-x-1";
+                    badge.innerHTML = `
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                        <span>Errou</span>
+                    `;
+                }
+
+                header.appendChild(numText);
+                header.appendChild(badge);
+                card.appendChild(header);
+
+                // Enunciado
+                const prompt = document.createElement('p');
+                prompt.className =
+                    "text-sm sm:text-base font-semibold text-slate-900 dark:text-white leading-relaxed mb-4";
+                prompt.innerText = q.prompt;
+                card.appendChild(prompt);
+
+                // Listagem compactada das alternativas na revisão
+                const optsList = document.createElement('div');
+                optsList.className = "space-y-2 mb-4";
+
+                const optionKeys = ['A', 'B', 'C', 'D'];
+                optionKeys.forEach(key => {
+                    const isUserChoice = choice === key;
+                    const isCorrectChoice = q.correct === key;
+
+                    const optRow = document.createElement('div');
+                    optRow.className = `p-2.5 rounded text-xs leading-relaxed flex items-center ${
+                        isCorrectChoice 
+                            ? 'bg-emerald-100/60 dark:bg-emerald-900/30 border-l-4 border-emerald-500 font-medium text-emerald-900 dark:text-emerald-200' 
+                            : isUserChoice 
+                                ? 'bg-rose-100/60 dark:bg-rose-900/30 border-l-4 border-rose-500 font-medium text-rose-900 dark:text-rose-200' 
+                                : 'bg-slate-100/40 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+                    }`;
+
+                    let prefix = "";
+                    if (isCorrectChoice) prefix = "🟢 CORRETA: ";
+                    else if (isUserChoice) prefix = "🔴 SUA ESCOLHA: ";
+                    else prefix = `${key}) `;
+
+                    optRow.innerText = `${prefix}${q.options[key]}`;
+                    optsList.appendChild(optRow);
+                });
+                card.appendChild(optsList);
+
+                // Justificativa / Explicação Detalhada
+                const explanationBlock = document.createElement('div');
+                explanationBlock.className =
+                    "p-3 bg-slate-100 dark:bg-slate-800 rounded-lg text-xs border border-slate-200/50 dark:border-slate-700/50";
+                explanationBlock.innerHTML = `
+                    <p class="font-bold text-slate-800 dark:text-slate-200 mb-1">Justificativa Acadêmica:</p>
+                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed">${q.explanation}</p>
+                `;
+                card.appendChild(explanationBlock);
+
+                container.appendChild(card);
+            });
+        }
+
+        // Reiniciar progresso e refazer do zero
+        function restartQuizEntirely() {
+            if (confirm("Deseja realmente apagar suas respostas e reiniciar o simulado?")) {
+                clearSavedProgressAndStart();
+                document.getElementById('resultsScreen').classList.add('hidden');
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // Resetar totalmente do banco
+        function restartProgressEntirely() {
+            if (confirm(
+                    "ATENÇÃO: Isso apagará permanentemente todos os registros, notas e configurações locais. Deseja prosseguir?"
+                    )) {
+                clearSavedProgressAndStart();
+                document.getElementById('resultsScreen').classList.add('hidden');
+                document.getElementById('startScreen').classList.remove('hidden');
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // Função de Compartilhar resultado via API do navegador
+        function shareResult() {
+            const score = document.getElementById('scoreNum').innerText;
+            const accuracy = document.getElementById('accuracyPercent').innerText;
+            const text =
+                `Fiz o Simulado Acadêmico de Português e Oratória Jurídica!\nNota Final: ${score}/10\nAproveitamento Geral: ${accuracy}\nTreine você também com design em Visual Law e questões forenses de alta complexidade!`;
+
+            // Clipboard Copy alternativo devido a permissões de iframe
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+
+            // PopUp Toast amigável
+            const toast = document.createElement('div');
+            toast.className =
+                "fixed bottom-5 right-5 bg-blue-800 text-white px-5 py-3 rounded-lg shadow-2xl z-50 text-xs font-semibold animate-bounce";
+            toast.innerText = "Resultado copiado para a área de transferência!";
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+    </script>
+</body>
+
+</html>
